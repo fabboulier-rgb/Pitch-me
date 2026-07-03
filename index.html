@@ -17,6 +17,25 @@
     <!-- Apache ECharts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
 
+    <!-- INVISIBLE TRACKER: Google Analytics (GA4) -->
+    <!-- Replace 'YOUR_GA_MEASUREMENT_ID' with your actual Measurement ID from Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=YOUR_GA_MEASUREMENT_ID"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        // Configures basic pageview and location tracking
+        gtag('config', 'YOUR_GA_MEASUREMENT_ID');
+
+        // Custom function to handle our specific button clicks
+        function trackEvent(eventName, eventParams = {}) {
+            if (typeof gtag === 'function') {
+                gtag('event', eventName, eventParams);
+            }
+        }
+    </script>
+
     <script>
         tailwind.config = {
             theme: {
@@ -235,11 +254,12 @@
                             <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fa-solid fa-file-lines"></i> CV Preview</h4>
                             
                             <div class="w-full flex-grow bg-slate-50 rounded-xl overflow-hidden border border-slate-200 mb-4 shadow-inner relative">
-                                <!-- CV iframe viewer -->
-                                <iframe src="https://raw.githubusercontent.com/fabboulier-rgb/Pitch-me/1d353d85ce4790420d78ccf4c2fb9b10863dd005/GAUMONT%20ROMAIN%20-%20Resume%20-%20June%202026%20.pdf" class="absolute inset-0 w-full h-full" title="CV Preview"></iframe>
+                                <!-- CV iframe viewer routed through Google Docs Viewer -->
+                                <iframe src="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/fabboulier-rgb/Pitch-me/1d353d85ce4790420d78ccf4c2fb9b10863dd005/GAUMONT%20ROMAIN%20-%20Resume%20-%20June%202026%20.pdf&embedded=true" class="absolute inset-0 w-full h-full" title="CV Preview"></iframe>
                             </div>
                             
-                            <a href="https://raw.githubusercontent.com/fabboulier-rgb/Pitch-me/1d353d85ce4790420d78ccf4c2fb9b10863dd005/GAUMONT%20ROMAIN%20-%20Resume%20-%20June%202026%20.pdf" target="_blank" download class="group shrink-0 flex items-center justify-center gap-3 w-full bg-slate-900 text-white font-bold py-3.5 px-4 rounded-xl hover:bg-brand-600 transition-all shadow-lg hover:shadow-brand-500/30">
+                            <!-- Direct Raw Link for Download -->
+                            <a href="https://raw.githubusercontent.com/fabboulier-rgb/Pitch-me/1d353d85ce4790420d78ccf4c2fb9b10863dd005/GAUMONT%20ROMAIN%20-%20Resume%20-%20June%202026%20.pdf" target="_blank" download onclick="trackEvent('download_cv', { document_name: 'Resume' })" class="group shrink-0 flex items-center justify-center gap-3 w-full bg-slate-900 text-white font-bold py-3.5 px-4 rounded-xl hover:bg-brand-600 transition-all shadow-lg hover:shadow-brand-500/30">
                                 <i class="fa-solid fa-file-arrow-down text-lg group-hover:scale-110 transition-transform"></i> 
                                 Download CV
                             </a>
@@ -362,6 +382,12 @@
             const level = pathInfo.length;
             const parentName = level > 2 ? pathInfo[2].name : '';
             renderPanelContent(data, level, parentName);
+            
+            // Log to invisible tracker
+            trackEvent('view_project', {
+                project_name: data.name,
+                project_level: level
+            });
             
             // Extract the names of the clicked node and its parents to highlight them
             const activeNames = pathInfo.map(n => n.name);
