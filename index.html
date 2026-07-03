@@ -87,7 +87,7 @@
         </div>
 
         <!-- Dynamic Content Area -->
-        <div id="panel-content" class="flex-grow overflow-y-auto px-8 pb-8 pt-2">
+        <div id="panel-content" class="flex-grow overflow-y-auto px-8 pb-8 pt-2 flex flex-col">
             <!-- Content gets injected here via JS -->
         </div>
     </div>
@@ -210,7 +210,7 @@
             if (level === 2) {
                 html = `
                     <div class="flex flex-col h-full animate-fade-in">
-                        <div class="flex items-center gap-4 mb-8">
+                        <div class="flex items-center gap-4 mb-6 shrink-0">
                             <div class="w-20 h-20 rounded-full bg-slate-100 border-2 border-slate-200 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
                                 <img src="https://raw.githubusercontent.com/fabboulier-rgb/Pitch-me/3869acf464acffd1c0dd100c0c2d0b932c7b0bc4/Screenshot%202026-06-17%20224043.jpg" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=ME&background=e2e8f0&color=475569';" alt="Profile" class="w-full h-full object-cover" />
                             </div>
@@ -219,20 +219,29 @@
                                 <p class="text-sm font-bold text-brand-600 mt-1">${data.details.title}</p>
                             </div>
                         </div>
-                        <div class="space-y-6 flex-grow">
+                        <div class="space-y-4 shrink-0">
                             <div>
-                                <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-2 flex items-center gap-2"><i class="fa-solid fa-address-card"></i> Background</h4>
+                                <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1.5 flex items-center gap-2"><i class="fa-solid fa-address-card"></i> Background</h4>
                                 <p class="text-sm text-slate-700 leading-relaxed font-medium">${data.details.background}</p>
                             </div>
-                            <div class="pt-6 border-t border-slate-100">
-                                <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-2 flex items-center gap-2"><i class="fa-solid fa-graduation-cap"></i> Education</h4>
+                            <div class="pt-4 border-t border-slate-100">
+                                <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1.5 flex items-center gap-2"><i class="fa-solid fa-graduation-cap"></i> Education</h4>
                                 <p class="text-sm text-slate-700 font-medium">${data.details.education}</p>
                             </div>
                         </div>
-                        <div class="mt-10 pt-6 border-t border-slate-100">
-                            <a href="https://raw.githubusercontent.com/fabboulier-rgb/Pitch-me/1d353d85ce4790420d78ccf4c2fb9b10863dd005/GAUMONT%20ROMAIN%20-%20Resume%20-%20June%202026%20.pdf" target="_blank" class="group flex items-center justify-center gap-3 w-full bg-slate-900 text-white font-bold py-3.5 px-4 rounded-xl hover:bg-brand-600 transition-all shadow-lg hover:shadow-brand-500/30">
-                                <i class="fa-solid fa-file-pdf text-lg group-hover:scale-110 transition-transform"></i> 
-                                View / Download CV
+                        
+                        <!-- Interactive CV Preview & Download Section -->
+                        <div class="mt-6 pt-6 border-t border-slate-100 flex-grow flex flex-col min-h-[350px]">
+                            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fa-solid fa-file-lines"></i> CV Preview</h4>
+                            
+                            <div class="w-full flex-grow bg-slate-50 rounded-xl overflow-hidden border border-slate-200 mb-4 shadow-inner relative">
+                                <!-- CV iframe viewer -->
+                                <iframe src="https://raw.githubusercontent.com/fabboulier-rgb/Pitch-me/1d353d85ce4790420d78ccf4c2fb9b10863dd005/GAUMONT%20ROMAIN%20-%20Resume%20-%20June%202026%20.pdf" class="absolute inset-0 w-full h-full" title="CV Preview"></iframe>
+                            </div>
+                            
+                            <a href="https://raw.githubusercontent.com/fabboulier-rgb/Pitch-me/1d353d85ce4790420d78ccf4c2fb9b10863dd005/GAUMONT%20ROMAIN%20-%20Resume%20-%20June%202026%20.pdf" target="_blank" download class="group shrink-0 flex items-center justify-center gap-3 w-full bg-slate-900 text-white font-bold py-3.5 px-4 rounded-xl hover:bg-brand-600 transition-all shadow-lg hover:shadow-brand-500/30">
+                                <i class="fa-solid fa-file-arrow-down text-lg group-hover:scale-110 transition-transform"></i> 
+                                Download CV
                             </a>
                         </div>
                     </div>
