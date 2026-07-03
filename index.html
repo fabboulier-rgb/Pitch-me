@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Compliance Execution | Interactive Portfolio</title>
+    <title>The Compliance Execution | Interactive Portfolio</title>
     
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -155,6 +155,7 @@
                     {
                         name: 'Compliance',
                         itemStyle: { color: '#3b82f6' },
+                        label: { rotate: -60 }, // Perfect tangent angle for top-right slice
                         details: {
                             title: 'Enterprise Compliance',
                             desc: "Navigating global regulations, digitization, and establishing robust operational frameworks.",
@@ -201,6 +202,7 @@
                     {
                         name: 'Entrepreneur',
                         itemStyle: { color: '#8b5cf6' },
+                        label: { rotate: 60 }, // Perfect tangent angle for top-left slice
                         details: {
                             title: 'Entrepreneurial Execution',
                             desc: "Agile execution, rapid prototyping, and independent venture building.",
@@ -476,9 +478,8 @@
                             align: 'center',
                             fontSize: 13,
                             fontWeight: '800',
-                            letterSpacing: 1,
-                            width: 80,
-                            overflow: 'break'
+                            letterSpacing: 1
+                            // Removed artificial width and line-breaking limits to let angled text render completely
                         }
                     },
                     {
