@@ -8,13 +8,13 @@
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
-    <!-- Tailwind CSS for modern, rapid UI styling -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Apache ECharts for the interactive nested radial visualization -->
+    <!-- Apache ECharts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
 
     <script>
@@ -41,19 +41,17 @@
     <style>
         body {
             background-color: #f8fafc;
-            overflow-x: hidden;
+            overflow: hidden;
         }
 
-        /* ECharts overrides to ensure our custom HTML tooltip renders perfectly */
+        /* ECharts overrides for the new tiny tooltip */
         .echarts-tooltip {
-            white-space: normal !important;
             box-shadow: none !important;
             background: transparent !important;
             border: none !important;
             padding: 0 !important;
         }
 
-        /* Subtle pulse animation for the header icon */
         @keyframes subtlePulse {
             0% { transform: scale(1); opacity: 0.8; }
             50% { transform: scale(1.05); opacity: 1; }
@@ -62,44 +60,72 @@
         .pulse-icon {
             animation: subtlePulse 3s infinite ease-in-out;
         }
+
+        /* Custom Scrollbar for the side panel */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
     </style>
 </head>
-<body class="flex flex-col h-screen text-slate-800">
+<body class="flex text-slate-800 h-screen w-full relative">
 
-    <!-- Header Overlay -->
-    <div class="absolute top-0 left-0 w-full p-8 z-10 pointer-events-none flex justify-between items-start">
-        <div class="pointer-events-auto max-w-xl">
-            <div class="flex items-center gap-3 mb-2">
-                <div class="w-10 h-10 rounded-lg bg-brand-600 text-white flex items-center justify-center shadow-lg pulse-icon">
-                    <i class="fa-solid fa-layer-group text-xl"></i>
-                </div>
-                <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">The Execution Nexus</h1>
-            </div>
-            <p class="text-slate-600 font-medium text-lg mb-1">Architecting Enterprise Compliance & Data Automation</p>
-            <p class="text-slate-500 text-sm">13 years of building the exact frameworks Complir is now automating.</p>
+    <!-- 
+      INFO PANEL (The Window Display)
+      PC: Left Sidebar (w-400px)
+      Mobile: Bottom Sheet (h-60vh)
+    -->
+    <div id="info-panel" class="fixed z-50 bg-white shadow-[0_0_40px_rgba(0,0,0,0.1)] transition-transform duration-500 ease-out flex flex-col
+        md:top-0 md:left-0 md:w-[400px] md:h-screen md:-translate-x-full
+        bottom-0 left-0 w-full h-[65vh] translate-y-full md:translate-y-0 rounded-t-3xl md:rounded-none">
+        
+        <!-- Panel Header (Close Button) -->
+        <div class="flex justify-end p-4 pb-0 shrink-0">
+            <button onclick="closePanel()" class="w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-800 transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
         </div>
 
-        <div class="pointer-events-auto hidden md:flex flex-col items-end">
-            <div class="bg-white/80 backdrop-blur shadow-sm border border-slate-200 rounded-full px-5 py-2.5 flex items-center gap-3">
-                <i class="fa-solid fa-mouse-pointer text-brand-600 animate-bounce"></i>
-                <span class="text-sm font-semibold text-slate-700">Hover over the rings to explore projects</span>
-            </div>
+        <!-- Dynamic Content Area -->
+        <div id="panel-content" class="flex-grow overflow-y-auto px-8 pb-8 pt-2">
+            <!-- Content gets injected here via JS -->
         </div>
     </div>
 
-    <!-- Chart Container -->
-    <div id="chart-container" class="w-full flex-grow flex items-center justify-center min-h-[600px] mt-10 md:mt-0"></div>
+    <!-- 
+      MAIN CHART LAYOUT 
+      Uses pure CSS transforms to smoothly scale and shift the chart
+    -->
+    <div id="layout-container" class="relative w-full h-full overflow-hidden">
+        
+        <!-- Header Overlay -->
+        <div id="main-header" class="absolute top-0 left-0 w-full p-6 md:p-8 z-10 pointer-events-none flex justify-between items-start transition-opacity duration-300">
+            <div class="pointer-events-auto max-w-xl">
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-10 h-10 rounded-lg bg-brand-600 text-white flex items-center justify-center shadow-lg pulse-icon shrink-0">
+                        <i class="fa-solid fa-layer-group text-xl"></i>
+                    </div>
+                    <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900">The Execution Nexus</h1>
+                </div>
+                <p class="text-slate-600 font-medium text-sm md:text-base mb-1">Architecting Enterprise Compliance & Data Automation</p>
+                <div class="pointer-events-auto mt-3 hidden md:inline-flex items-center gap-2 bg-white/60 backdrop-blur border border-slate-200 rounded-full px-3 py-1.5 text-xs font-semibold text-slate-600">
+                    <i class="fa-solid fa-hand-pointer text-brand-600"></i> Click any slice for details
+                </div>
+            </div>
+        </div>
+
+        <!-- ECharts Container Wrapper (Handles CSS Transform) -->
+        <div id="chart-transform-wrapper" class="absolute inset-0 w-full h-full transition-transform duration-500 ease-out origin-center flex items-center justify-center">
+            <div id="chart-container" class="w-full h-full max-w-[1200px] max-h-[1200px]"></div>
+        </div>
+    </div>
 
     <script>
-        // Initialize ECharts
-        const chartDom = document.getElementById('chart-container');
-        const myChart = echarts.init(chartDom);
-
-        // Core Data Structure: Layer 0 -> Layer 1 -> Layer 2
+        // --- 1. DATA STRUCTURE ---
         const portfolioData = [
             {
                 name: 'ME',
-                itemStyle: { color: '#0f172a' }, // Slate 900 for a bold center
+                itemStyle: { color: '#0f172a' },
                 details: {
                     name: "Your Name",
                     title: "Enterprise Architect & Operator",
@@ -107,10 +133,9 @@
                     education: "Your Degree • Your University • Certifications"
                 },
                 children: [
-                    // --- LAYER 1: COMPLIANCE ---
                     {
                         name: 'Compliance',
-                        itemStyle: { color: '#3b82f6' }, // Blue
+                        itemStyle: { color: '#3b82f6' },
                         details: {
                             title: 'Enterprise Compliance',
                             desc: "Navigating global regulations, digitization, and establishing robust operational frameworks.",
@@ -118,63 +143,26 @@
                         },
                         children: [
                             {
-                                name: 'Database',
-                                value: 1,
-                                itemStyle: { color: '#60a5fa' },
-                                details: {
-                                    title: 'The Marking Database',
-                                    category: "Product Management & Digitization",
-                                    problem: "Managing mandatory compliance markings across multiple regions was highly fragmented, creating massive market-entry risks.",
-                                    architecture: "Managed the full development lifecycle. Acted as technical translator bridging external IT and internal ops to architect a centralized digital database.",
-                                    impact: "Digitized 1,000+ compliance markings across 12 languages. 50 daily operational users ensuring frictionless global compliance.",
-                                    quote: "I know Complir just built this exact feature into its platform. I know the enterprise use-case inside and out because I already built the internal version of it."
-                                }
+                                name: 'Database', value: 1, itemStyle: { color: '#60a5fa' },
+                                details: { title: 'The Marking Database', category: "Product Management & Digitization", problem: "Managing mandatory compliance markings across multiple regions was highly fragmented, creating massive market-entry risks.", architecture: "Managed the full development lifecycle. Acted as technical translator bridging external IT and internal ops to architect a centralized digital database.", impact: "Digitized 1,000+ compliance markings across 12 languages. 50 daily operational users ensuring frictionless global compliance.", quote: "I know Complir just built this exact feature into its platform. I know the enterprise use-case inside and out because I already built the internal version of it." }
                             },
                             {
-                                name: 'Logic Engine',
-                                value: 1,
-                                itemStyle: { color: '#93c5fd' },
-                                details: {
-                                    title: 'Growth Market Engine',
-                                    category: "Building the Regulatory Logic Engine",
-                                    problem: "Rapid expansion into complex markets lacked a centralized system to map local laws to Asian supplier outputs.",
-                                    architecture: "Mapped local laws to granular product categories. Built document control matrices and engineered risk-assessment logic to evaluate non-compliance.",
-                                    impact: "Enabled frictionless cross-border market entry for thousands of SKUs, eliminating customs blockages.",
-                                    quote: "I spent years manually building the exact regulatory logic trees and risk-analysis frameworks Complir’s AI is designed to automate."
-                                }
+                                name: 'Logic Engine', value: 1, itemStyle: { color: '#93c5fd' },
+                                details: { title: 'Growth Market Engine', category: "Building the Regulatory Logic Engine", problem: "Rapid expansion into complex markets lacked a centralized system to map local laws to Asian supplier outputs.", architecture: "Mapped local laws to granular product categories. Built document control matrices and engineered risk-assessment logic to evaluate non-compliance.", impact: "Enabled frictionless cross-border market entry for thousands of SKUs, eliminating customs blockages.", quote: "I spent years manually building the exact regulatory logic trees and risk-analysis frameworks Complir’s AI is designed to automate." }
                             },
                             {
-                                name: 'Eco-Tax',
-                                value: 1,
-                                itemStyle: { color: '#bfdbfe' },
-                                details: {
-                                    title: 'The REP File',
-                                    category: "Automating the Compliance Backend",
-                                    problem: "European Eco-taxes required massive manual data input from cross-functional teams to determine correct tax brackets.",
-                                    architecture: "Built an automated workflow using App Scripts and Big Query. Engineered a dynamic decision tree to automatically assign tax status based on product composition.",
-                                    impact: "Replaced manual data entry with an automated logic engine, establishing a Single Source of Truth (SSOT).",
-                                    quote: "I know how to build the logic gates. I built these decision trees manually—I know exactly how to help your engineers train the AI to do it instantly."
-                                }
+                                name: 'Eco-Tax', value: 1, itemStyle: { color: '#bfdbfe' },
+                                details: { title: 'The REP File', category: "Automating the Compliance Backend", problem: "European Eco-taxes required massive manual data input from cross-functional teams to determine correct tax brackets.", architecture: "Built an automated workflow using App Scripts and Big Query. Engineered a dynamic decision tree to automatically assign tax status based on product composition.", impact: "Replaced manual data entry with an automated logic engine, establishing a Single Source of Truth (SSOT).", quote: "I know how to build the logic gates. I built these decision trees manually—I know exactly how to help your engineers train the AI to do it instantly." }
                             },
                             {
-                                name: 'ESG',
-                                value: 1,
-                                itemStyle: { color: '#dbeafe' },
-                                details: {
-                                    title: 'Eco-Packaging (ESG)',
-                                    category: "ESG Scale & Data Validation",
-                                    problem: "Strict ESG and Eco-tax reporting was largely based on assumptions rather than ground-truth facts, creating massive compliance risk.",
-                                    architecture: "Engineered a pipeline parsing supplier Excel uploads directly into a centralized database, architecting the transition to 3rd-party validation.",
-                                    impact: "Replaced assumption-based reporting with a high-confidence, fact-based data ecosystem.",
-                                    quote: "Complir's core value is moving enterprises from assumption-based compliance to ground-truth data. I have built the exact workflows needed to do this."
-                                }
+                                name: 'ESG', value: 1, itemStyle: { color: '#dbeafe' },
+                                details: { title: 'Eco-Packaging (ESG)', category: "ESG Scale & Data Validation", problem: "Strict ESG and Eco-tax reporting was largely based on assumptions rather than ground-truth facts, creating massive compliance risk.", architecture: "Engineered a pipeline parsing supplier Excel uploads directly into a centralized database, architecting the transition to 3rd-party validation.", impact: "Replaced assumption-based reporting with a high-confidence, fact-based data ecosystem.", quote: "Complir's core value is moving enterprises from assumption-based compliance to ground-truth data. I have built the exact workflows needed to do this." }
                             }
                         ]
                     },
-                    // --- LAYER 1: DESIGN ---
                     {
                         name: 'Design',
-                        itemStyle: { color: '#10b981' }, // Emerald
+                        itemStyle: { color: '#10b981' },
                         details: {
                             title: 'Architecture & Design',
                             desc: "Designing data pipelines, Single Sources of Truth (SSOT), and enterprise dashboards.",
@@ -182,37 +170,18 @@
                         },
                         children: [
                             {
-                                name: 'Costing',
-                                value: 2, // Doubled weight to balance the half-circle visually
-                                itemStyle: { color: '#34d399' },
-                                details: {
-                                    title: 'Enterprise Costing Platform',
-                                    category: "Value Realization & Data Pipelines",
-                                    problem: "Cost breakdowns were heavily manual, preventing the executive board from tracking market evolution and purchasing performance.",
-                                    architecture: "Co-built an automated end-to-end data pipeline merging supplier uploads with live API market data via AppScripts and Tableau.",
-                                    impact: "Secured over $25M in negotiation savings across 15,000+ SKUs and 1,000+ suppliers.",
-                                    quote: "I know how to extract raw, messy supplier data, run automated validation, and turn it into enterprise dashboards that drive massive ROI."
-                                }
+                                name: 'Costing', value: 2, itemStyle: { color: '#34d399' },
+                                details: { title: 'Enterprise Costing Platform', category: "Value Realization & Data Pipelines", problem: "Cost breakdowns were heavily manual, preventing the executive board from tracking market evolution and purchasing performance.", architecture: "Co-built an automated end-to-end data pipeline merging supplier uploads with live API market data via AppScripts and Tableau.", impact: "Secured over $25M in negotiation savings across 15,000+ SKUs and 1,000+ suppliers.", quote: "I know how to extract raw, messy supplier data, run automated validation, and turn it into enterprise dashboards that drive massive ROI." }
                             },
                             {
-                                name: 'SSOT',
-                                value: 2,
-                                itemStyle: { color: '#6ee7b7' },
-                                details: {
-                                    title: 'Tower Control Dashboard',
-                                    category: "Enterprise Scale & Data Architecture",
-                                    problem: "Fragmented data across hundreds of Asian factories made it impossible for EU leadership to have a Single Source of Truth (SSOT).",
-                                    architecture: "Architected a dashboard to consolidate multi-regional data, standardizing audits and building a unified data architecture.",
-                                    impact: "Transformed chaotic reporting into a unified SSOT for EU HQ to track quality costs and claims in real-time.",
-                                    quote: "Enterprise clients don't just want a compliance tool; they want a Single Source of Truth. I know exactly what dashboards Tier-1 executives need to see."
-                                }
+                                name: 'SSOT', value: 2, itemStyle: { color: '#6ee7b7' },
+                                details: { title: 'Tower Control Dashboard', category: "Enterprise Scale & Data Architecture", problem: "Fragmented data across hundreds of Asian factories made it impossible for EU leadership to have a Single Source of Truth (SSOT).", architecture: "Architected a dashboard to consolidate multi-regional data, standardizing audits and building a unified data architecture.", impact: "Transformed chaotic reporting into a unified SSOT for EU HQ to track quality costs and claims in real-time.", quote: "Enterprise clients don't just want a compliance tool; they want a Single Source of Truth. I know exactly what dashboards Tier-1 executives need to see." }
                             }
                         ]
                     },
-                    // --- LAYER 1: ENTREPRENEUR ---
                     {
                         name: 'Entrepreneur',
-                        itemStyle: { color: '#8b5cf6' }, // Violet
+                        itemStyle: { color: '#8b5cf6' },
                         details: {
                             title: 'Entrepreneurial Execution',
                             desc: "Agile execution, rapid prototyping, and independent venture building.",
@@ -220,30 +189,12 @@
                         },
                         children: [
                             {
-                                name: 'Crisis Tooling',
-                                value: 2, 
-                                itemStyle: { color: '#a78bfa' },
-                                details: {
-                                    title: 'Crisis Tooling (Hormuz)',
-                                    category: "Agile Execution & Rapid Prototyping",
-                                    problem: "The Strait of Hormuz blockade created urgent supply chain disruption. The Board of Directors needed ground-truth field data instantly.",
-                                    architecture: "Vibe-coded via Gemini to rapidly prototype a custom AppScript web app, capturing real-time supplier feedback.",
-                                    impact: "Deployed in under 48 hours, instantly consolidating fragmented data into actionable intelligence for executive decisions.",
-                                    quote: "In the startup world, speed to execution is everything. I don't wait for IT; I use AI to rapidly prototype. I bring this builder mentality to Complir."
-                                }
+                                name: 'Crisis Tooling', value: 2, itemStyle: { color: '#a78bfa' },
+                                details: { title: 'Crisis Tooling (Hormuz)', category: "Agile Execution & Rapid Prototyping", problem: "The Strait of Hormuz blockade created urgent supply chain disruption. The Board of Directors needed ground-truth field data instantly.", architecture: "Vibe-coded via Gemini to rapidly prototype a custom AppScript web app, capturing real-time supplier feedback.", impact: "Deployed in under 48 hours, instantly consolidating fragmented data into actionable intelligence for executive decisions.", quote: "In the startup world, speed to execution is everything. I don't wait for IT; I use AI to rapidly prototype. I bring this builder mentality to Complir." }
                             },
                             {
-                                name: 'Venture Build',
-                                value: 2,
-                                itemStyle: { color: '#c4b5fd' },
-                                details: {
-                                    title: 'HK Entity & Tech',
-                                    category: "Entrepreneurial Execution & Tech Stack",
-                                    problem: "Identified friction in Hong Kong transit apps and needed an independent entity to execute technical solutions.",
-                                    architecture: "Vibe-coded 'Fai-D' (a PWA for transit) using Vercel. Navigated the HK ecosystem to legally incorporate a private entity from scratch.",
-                                    impact: "Deployed the PWA and gained comprehensive, firsthand operational knowledge of HK corporate incorporation and banking.",
-                                    quote: "I don't just think like an operator; I think like a founder. I have the exact execution DNA needed to independently launch Complir's APAC hub."
-                                }
+                                name: 'Venture Build', value: 2, itemStyle: { color: '#c4b5fd' },
+                                details: { title: 'HK Entity & Tech', category: "Entrepreneurial Execution & Tech Stack", problem: "Identified friction in Hong Kong transit apps and needed an independent entity to execute technical solutions.", architecture: "Vibe-coded 'Fai-D' (a PWA for transit) using Vercel. Navigated the HK ecosystem to legally incorporate a private entity from scratch.", impact: "Deployed the PWA and gained comprehensive, firsthand operational knowledge of HK corporate incorporation and banking.", quote: "I don't just think like an operator; I think like a founder. I have the exact execution DNA needed to independently launch Complir's APAC hub." }
                             }
                         ]
                     }
@@ -251,108 +202,200 @@
             }
         ];
 
-        // Chart Configuration
+        // --- 2. PANEL RENDER LOGIC ---
+        function renderPanelContent(data, level, parentName) {
+            const contentDiv = document.getElementById('panel-content');
+            let html = '';
+
+            if (level === 2) {
+                html = `
+                    <div class="flex flex-col h-full animate-fade-in">
+                        <div class="flex items-center gap-4 mb-8">
+                            <div class="w-20 h-20 rounded-full bg-slate-100 border-2 border-slate-200 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
+                                <img src="YOUR_GITHUB_IMAGE_URL_HERE.jpg" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=ME&background=e2e8f0&color=475569';" alt="Profile" class="w-full h-full object-cover" />
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-black text-slate-900 leading-tight">${data.details.name}</h3>
+                                <p class="text-sm font-bold text-brand-600 mt-1">${data.details.title}</p>
+                            </div>
+                        </div>
+                        <div class="space-y-6 flex-grow">
+                            <div>
+                                <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-2 flex items-center gap-2"><i class="fa-solid fa-address-card"></i> Background</h4>
+                                <p class="text-sm text-slate-700 leading-relaxed font-medium">${data.details.background}</p>
+                            </div>
+                            <div class="pt-6 border-t border-slate-100">
+                                <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-2 flex items-center gap-2"><i class="fa-solid fa-graduation-cap"></i> Education</h4>
+                                <p class="text-sm text-slate-700 font-medium">${data.details.education}</p>
+                            </div>
+                        </div>
+                        <div class="mt-10 pt-6 border-t border-slate-100">
+                            <a href="YOUR_GITHUB_CV_URL_HERE.pdf" target="_blank" class="group flex items-center justify-center gap-3 w-full bg-slate-900 text-white font-bold py-3.5 px-4 rounded-xl hover:bg-brand-600 transition-all shadow-lg hover:shadow-brand-500/30">
+                                <i class="fa-solid fa-file-pdf text-lg group-hover:scale-110 transition-transform"></i> 
+                                View / Download CV
+                            </a>
+                        </div>
+                    </div>
+                `;
+            } else if (level === 3) {
+                const skillsHtml = data.details.skills.map(s => 
+                    `<span class="inline-block bg-slate-100 text-slate-700 text-xs px-3 py-1.5 rounded-lg mb-2 mr-2 font-semibold border border-slate-200">${s}</span>`
+                ).join('');
+
+                html = `
+                    <div class="animate-fade-in pt-4">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2"><i class="fa-solid fa-cube"></i> Core Pillar</h4>
+                        <h2 class="text-3xl font-black text-slate-900 mb-4 leading-tight">${data.details.title}</h2>
+                        <p class="text-slate-600 text-[15px] leading-relaxed font-medium mb-8">${data.details.desc}</p>
+                        <div>
+                            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-3">Key Capabilities</h4>
+                            ${skillsHtml}
+                        </div>
+                    </div>
+                `;
+            } else if (level === 4) {
+                const d = data.details;
+                const colorClass = parentName === 'Compliance' ? 'text-blue-600' : 
+                                   parentName === 'Design' ? 'text-emerald-600' : 'text-violet-600';
+                const bgQuote = parentName === 'Compliance' ? 'bg-blue-50 border-blue-400 text-blue-900' : 
+                                parentName === 'Design' ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-violet-50 border-violet-400 text-violet-900';
+
+                html = `
+                    <div class="animate-fade-in pt-4">
+                        <h4 class="text-[11px] uppercase tracking-widest ${colorClass} font-bold mb-2 flex items-center gap-2"><i class="fa-solid fa-diagram-project"></i> ${d.category}</h4>
+                        <h3 class="text-3xl font-black text-slate-900 mb-6 leading-tight">${d.title}</h3>
+                        <div class="space-y-6">
+                            <div>
+                                <h5 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">The Problem</h5>
+                                <p class="text-[15px] text-slate-700 leading-relaxed">${d.problem}</p>
+                            </div>
+                            <div>
+                                <h5 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">The Impact</h5>
+                                <p class="text-[15px] text-slate-800 leading-relaxed font-semibold">${d.impact}</p>
+                            </div>
+                            <div class="mt-8 pt-6 border-t border-slate-100">
+                                <h5 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+                                    <i class="fa-solid fa-map-location-dot"></i> The Complir Map
+                                </h5>
+                                <blockquote class="border-l-4 pl-4 py-3 rounded-r-xl text-[15px] ${bgQuote} font-medium leading-relaxed italic shadow-sm">
+                                    "${d.quote}"
+                                </blockquote>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            contentDiv.innerHTML = `<style>.animate-fade-in { animation: fadeIn 0.4s ease-out forwards; } @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }</style>` + html;
+        }
+
+        // --- 3. LAYOUT, HIGHLIGHTING & INTERACTION ENGINE ---
+        let isPanelOpen = false;
+        const panel = document.getElementById('info-panel');
+        const wrapper = document.getElementById('chart-transform-wrapper');
+        const header = document.getElementById('main-header');
+
+        // Dynamically dims unselected slices to match the uploaded screenshot
+        function updateChartOpacity(activeNames) {
+            function traverse(nodes, currentLevel) {
+                nodes.forEach(node => {
+                    if (!node.itemStyle) node.itemStyle = {};
+                    
+                    if (!activeNames || activeNames.length === 0) {
+                        // Reset all to default opacity
+                        if (currentLevel === 3) {
+                            node.itemStyle.opacity = 0.9; // Outer layer baseline
+                        } else {
+                            node.itemStyle.opacity = 1; // Inner layers baseline
+                        }
+                    } else {
+                        // Apply Highlight Logic
+                        if (activeNames.includes(node.name)) {
+                            node.itemStyle.opacity = 1; // Keep full color
+                        } else {
+                            node.itemStyle.opacity = 0.15; // Fade out unselected
+                        }
+                    }
+                    
+                    if (node.children) {
+                        traverse(node.children, currentLevel + 1);
+                    }
+                });
+            }
+            
+            traverse(portfolioData, 1);
+            myChart.setOption({ series: { data: portfolioData } });
+        }
+
+        function updateChartTransform() {
+            if (isPanelOpen) {
+                header.style.opacity = '0';
+                if (window.innerWidth >= 768) {
+                    const scale = Math.min(0.75, (window.innerWidth - 400) / window.innerWidth);
+                    wrapper.style.transform = `translateX(200px) scale(${scale})`;
+                } else {
+                    wrapper.style.transform = `translateY(-32.5vh) scale(0.4)`;
+                }
+            } else {
+                header.style.opacity = '1';
+                wrapper.style.transform = `translate(0px, 0px) scale(1)`;
+            }
+        }
+
+        function openPanel(data, pathInfo) {
+            const level = pathInfo.length;
+            const parentName = level > 2 ? pathInfo[2].name : '';
+            renderPanelContent(data, level, parentName);
+            
+            // Extract the names of the clicked node and its parents to highlight them
+            const activeNames = pathInfo.map(n => n.name);
+            updateChartOpacity(activeNames);
+            
+            if (!isPanelOpen) {
+                isPanelOpen = true;
+                panel.classList.remove('md:-translate-x-full', 'translate-y-full');
+                updateChartTransform();
+            }
+        }
+
+        function closePanel() {
+            if (isPanelOpen) {
+                isPanelOpen = false;
+                panel.classList.add('md:-translate-x-full', 'translate-y-full');
+                updateChartTransform();
+                updateChartOpacity([]); // Reset chart highlighting
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            myChart.resize(); 
+            updateChartTransform(); 
+        });
+
+        // --- 4. ECHARTS CONFIGURATION ---
+        const chartDom = document.getElementById('chart-container');
+        const myChart = echarts.init(chartDom);
+
         const option = {
             tooltip: {
                 trigger: 'item',
-                confine: true, // keeps tooltip inside the screen
+                confine: true,
                 className: 'echarts-tooltip',
                 formatter: function (info) {
-                    const data = info.data;
-                    const level = info.treePathInfo.length;
-
-                    // Level 2 (Layer 0): "ME" Center Node
-                    if (level === 2) {
-                        return `
-                        <div class="bg-white/95 backdrop-blur-md shadow-2xl rounded-2xl p-6 w-[350px] border border-slate-100 font-sans pointer-events-none">
-                            <div class="flex items-center gap-4 mb-4">
-                                <div class="w-16 h-16 rounded-full bg-slate-100 border-2 border-slate-200 flex items-center justify-center overflow-hidden shrink-0">
-                                    <!-- REPLACE YOUR_GITHUB_IMAGE_URL_HERE WITH YOUR ACTUAL RAW GITHUB URL -->
-                                    <img src="https://github.com/fabboulier-rgb/Pitch-me/blob/main/Screenshot%202026-06-17%20224043.jpg" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=ME&background=e2e8f0&color=475569';" alt="Profile" class="w-full h-full object-cover" />
-                                </div>
-                                <div>
-                                    <h3 class="text-xl font-black text-slate-900">${data.details.name}</h3>
-                                    <p class="text-sm font-bold text-brand-600">${data.details.title}</p>
-                                </div>
-                            </div>
-                            <div class="space-y-3">
-                                <div>
-                                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Background</h4>
-                                    <p class="text-sm text-slate-700 leading-relaxed">${data.details.background}</p>
-                                </div>
-                                <div class="pt-2 border-t border-slate-100">
-                                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Education</h4>
-                                    <p class="text-sm text-slate-700 font-medium">${data.details.education}</p>
-                                </div>
-                            </div>
-                        </div>
-                        `;
-                    }
-
-                    // Level 3 (Layer 1): The 3 Core Competencies
-                    if (level === 3) {
-                        const skillsHtml = data.details.skills.map(s => 
-                            `<span class="inline-block bg-slate-100 text-slate-700 text-xs px-2 py-1 rounded-md mb-1 mr-1">${s}</span>`
-                        ).join('');
-
-                        return `
-                        <div class="bg-white/95 backdrop-blur-md shadow-2xl rounded-2xl p-5 w-[320px] border border-slate-100 font-sans pointer-events-none">
-                            <h3 class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-1">Core Pillar</h3>
-                            <h2 class="text-2xl font-black text-slate-900 mb-2 leading-tight">${data.details.title}</h2>
-                            <p class="text-slate-600 text-sm mb-4">${data.details.desc}</p>
-                            <div class="border-t border-slate-100 pt-3">
-                                ${skillsHtml}
-                            </div>
-                        </div>
-                        `;
-                    }
-
-                    // Level 4 (Layer 2): Actual Projects
-                    if (level === 4) {
-                        const d = data.details;
-                        // Determine colors based on the parent category (treePathInfo[2] is the Pillar)
-                        const parentName = info.treePathInfo[2].name;
-                        const colorClass = parentName === 'Compliance' ? 'text-blue-600' : 
-                                           parentName === 'Design' ? 'text-emerald-600' : 'text-violet-600';
-                        const bgQuote = parentName === 'Compliance' ? 'bg-blue-50 border-blue-400 text-blue-900' : 
-                                        parentName === 'Design' ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-violet-50 border-violet-400 text-violet-900';
-
-                        return `
-                        <div class="bg-white/98 backdrop-blur-xl shadow-2xl rounded-2xl p-6 w-[420px] border border-slate-200 font-sans pointer-events-none whitespace-normal">
-                            <h4 class="text-xs uppercase tracking-widest ${colorClass} font-bold mb-2">${d.category}</h4>
-                            <h3 class="text-2xl font-extrabold text-slate-900 mb-4 leading-tight">${data.details.title}</h3>
-                            
-                            <div class="space-y-4">
-                                <div>
-                                    <h5 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">The Problem</h5>
-                                    <p class="text-sm text-slate-700 leading-relaxed">${d.problem}</p>
-                                </div>
-                                
-                                <div>
-                                    <h5 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">The Impact</h5>
-                                    <p class="text-sm text-slate-700 leading-relaxed font-medium">${d.impact}</p>
-                                </div>
-
-                                <div class="mt-4 pt-4 border-t border-slate-100">
-                                    <h5 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1">
-                                        <i class="fa-solid fa-map-location-dot"></i> The Complir Map
-                                    </h5>
-                                    <blockquote class="border-l-4 pl-3 py-2 rounded-r-lg italic text-sm ${bgQuote} font-medium leading-relaxed">
-                                        "${d.quote}"
-                                    </blockquote>
-                                </div>
-                            </div>
-                        </div>
-                        `;
-                    }
-                    return '';
+                    if (info.treePathInfo.length === 1) return ''; 
+                    const title = info.data.details && info.data.details.title ? info.data.details.title : info.name;
+                    return `
+                    <div class="bg-slate-900/90 backdrop-blur text-white text-[11px] uppercase tracking-widest font-bold py-1.5 px-3 rounded-lg shadow-xl pointer-events-none">
+                        ${title}
+                    </div>
+                    `;
                 }
             },
             series: {
                 type: 'sunburst',
+                nodeClick: false, // <--- CRITICAL FIX: Stops the chart from "drilling down" and hiding everything else
                 data: portfolioData,
-                radius: ['0%', '85%'], // Changed inner radius to 0% to allow solid center circle
-                center: ['50%', '55%'],
+                radius: ['0%', '85%'],
+                center: ['50%', '52%'],
                 sort: null,
                 itemStyle: {
                     borderWidth: 3,
@@ -360,86 +403,79 @@
                     borderRadius: 8
                 },
                 label: {
-                    formatter: function (info) {
-                        return info.name;
-                    },
+                    formatter: function (info) { return info.name; },
                     color: '#ffffff',
                     textBorderColor: 'rgba(0,0,0,0.1)',
                     textBorderWidth: 1,
                     lineHeight: 14,
-                    rotate: 0 // Forces all labels to be horizontally oriented
+                    rotate: 0 
                 },
                 levels: [
-                    {}, // Virtual Root
+                    {}, 
                     {
-                        // Layer 0: "ME" Center Circle
-                        r0: '0%',
-                        r: '18%', 
+                        // Layer 0: ME
+                        r0: '0%', r: '18%', 
                         label: {
-                            position: 'inner', // Puts text perfectly in center
+                            position: 'inner',
                             formatter: 'ME',
                             fontSize: 26,
                             fontWeight: '900',
                             color: '#ffffff',
                             textBorderWidth: 0,
                         },
-                        itemStyle: {
-                            shadowBlur: 20,
-                            shadowColor: 'rgba(0,0,0,0.1)'
-                        }
+                        itemStyle: { shadowBlur: 20, shadowColor: 'rgba(0,0,0,0.1)' }
                     },
                     {
-                        // Layer 1: Core Keywords (Compliance, Design, Entrepreneur)
-                        r0: '22%', 
-                        r: '45%',
+                        // Layer 1: Core Keywords
+                        r0: '22%', r: '45%',
                         label: {
                             position: 'inner',
                             align: 'center',
                             fontSize: 13,
                             fontWeight: '800',
                             letterSpacing: 1,
-                            width: 80,          // Sets maximum width
-                            overflow: 'break'   // Enables text wrapping based on the width
+                            width: 80,
+                            overflow: 'break'
                         }
                     },
                     {
                         // Layer 2: Projects
-                        r0: '48%', 
-                        r: '85%',
+                        r0: '48%', r: '85%',
                         label: {
                             position: 'inner',
                             align: 'center',
                             fontSize: 11,
                             fontWeight: '700',
-                            width: 65,          // Sets maximum width for smaller outer ring
-                            overflow: 'break'   // Enables text wrapping based on the width
+                            width: 65,
+                            overflow: 'break'
                         },
-                        itemStyle: {
-                            opacity: 0.9,
-                            shadowBlur: 10,
-                            shadowColor: 'rgba(0,0,0,0.05)'
-                        }
+                        itemStyle: { opacity: 0.9, shadowBlur: 10, shadowColor: 'rgba(0,0,0,0.05)' }
                     }
                 ],
                 emphasis: {
                     focus: 'ancestor', 
-                    itemStyle: {
-                        opacity: 1,
-                        borderWidth: 4
-                    }
+                    itemStyle: { opacity: 1, borderWidth: 4 }
                 },
                 animationDurationUpdate: 500,
                 animationEasingUpdate: 'cubicInOut'
             }
         };
 
-        // Render chart
         myChart.setOption(option);
 
-        // Ensure responsiveness
-        window.addEventListener('resize', () => {
-            myChart.resize();
+        // --- 5. EVENT LISTENERS ---
+        myChart.on('click', function(params) {
+            if (params.data && params.data.details) {
+                openPanel(params.data, params.treePathInfo);
+            }
         });
+
+        myChart.getZr().on('click', function(event) {
+            if (!event.target) {
+                closePanel();
+            }
+        });
+
     </script>
 </body>
 </html>
