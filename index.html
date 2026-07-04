@@ -449,7 +449,10 @@
                     {
                         // Layer 0: ME
                         r0: '0%', r: '18%', 
-                        label: { show: false }, // Turned off to let the perfect Graphic take over
+                        label: {
+                            formatter: '', // <--- This bulletproofs it and kills the ghost text
+                            show: false
+                        },
                         itemStyle: { shadowBlur: 20, shadowColor: 'rgba(0,0,0,0.1)' }
                     },
                     {
