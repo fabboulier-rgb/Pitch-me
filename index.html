@@ -113,7 +113,7 @@
             <div id="chart-container" class="w-full h-full max-w-[1200px] max-h-[1200px]"></div>
             
             <div class="absolute pointer-events-none flex items-center justify-center" style="top: 52%; left: 50%; transform: translate(-50%, -50%); z-index: 20;">
-                <span class="text-white text-[26px] font-black tracking-wide font-sans">ME</span>
+                <span class="text-white text-[26px] font-black tracking-wide font-sans">RG</span>
             </div>
         </div>
     </div>
@@ -122,8 +122,8 @@
         // --- 1. DATA STRUCTURE ---
         const portfolioData = [
             {
-                name: 'ME',
-                itemStyle: { color: '#1E293B' }, // Deep Slate Hub
+                name: 'RG',
+                itemStyle: { color: '#1E293B' }, 
                 details: {
                     name: "Romain Gaumont",
                     title: "Project, Data, Tool & Process Lead | Quality Industrialization & IT Integration",
@@ -133,8 +133,7 @@
                 children: [
                     {
                         name: 'Compliance',
-                        itemStyle: { color: '#1D4ED8' }, // Royal Blue
-                        label: { rotate: -60 }, 
+                        itemStyle: { color: '#1D4ED8' }, 
                         details: {
                             title: 'Enterprise Quality & Compliance',
                             desc: "Navigating global regulations, digitization, and establishing robust operational frameworks without disrupting core business.",
@@ -181,7 +180,6 @@
                     {
                         name: 'Builder DNA',
                         itemStyle: { color: '#6D28D9' }, 
-                        label: { rotate: 60 }, 
                         details: {
                             title: 'Agile Execution & Builder DNA',
                             desc: "Rapid technical prototyping, venture building, and independent operational execution.",
@@ -422,8 +420,9 @@
                     borderRadius: 8
                 },
                 label: {
+                    // Force native ECharts parser to skip rendering the center node text string completely
                     formatter: function (info) {
-                        return info.name === 'ME' ? '' : info.name;
+                        return info.name === 'RG' ? '' : info.name;
                     },
                     color: '#ffffff',
                     textBorderColor: 'rgba(0,0,0,0.1)',
@@ -439,14 +438,15 @@
                         itemStyle: { shadowBlur: 20, shadowColor: 'rgba(0,0,0,0.1)' }
                     },
                     {
-                        // Layer 1: Core Keywords
+                        // Layer 1: Core Keywords / Strategic Drivers
                         r0: '22%', r: '45%',
                         label: {
                             position: 'inner',
                             align: 'center',
                             fontSize: 13,
                             fontWeight: '800',
-                            letterSpacing: 1
+                            letterSpacing: 1,
+                            rotate: 'tangential' // Automatically curves inner text perfectly to its relative arc center position
                         }
                     },
                     {
