@@ -111,6 +111,10 @@
 
         <div id="chart-transform-wrapper" class="absolute inset-0 w-full h-full transition-transform duration-500 ease-out origin-center flex items-center justify-center">
             <div id="chart-container" class="w-full h-full max-w-[1200px] max-h-[1200px]"></div>
+            
+            <div class="absolute pointer-events-none flex items-center justify-center" style="top: 52%; left: 50%; transform: translate(-50%, -50%); z-index: 20;">
+                <span class="text-white text-[26px] font-black tracking-wide font-sans">ME</span>
+            </div>
         </div>
     </div>
 
@@ -120,12 +124,6 @@
             {
                 name: 'ME',
                 itemStyle: { color: '#1E293B' }, // Deep Slate
-                label: { 
-                    show: false,
-                    color: 'transparent',
-                    textBorderColor: 'transparent',
-                    formatter: function() { return ''; }
-                },
                 details: {
                     name: "Romain Gaumont",
                     title: "Project, Data, Tool & Process Lead | Quality Industrialization & IT Integration",
@@ -207,7 +205,7 @@
                 ]
             }
         ];
-        
+
         // --- 2. PANEL RENDER LOGIC ---
         function renderPanelContent(data, level, parentName) {
             const contentDiv = document.getElementById('panel-content');
@@ -411,24 +409,6 @@
                     `;
                 }
             },
-            graphic: {
-                elements: [{
-                    type: 'text',
-                    left: 'center',
-                    top: '50%',
-                    z: 100, // Elevated z-index to guarantee it sits above everything
-                    style: {
-                        text: 'ME',
-                        fill: '#ffffff',
-                        fontSize: 26,
-                        fontWeight: '900',
-                        fontFamily: 'Inter, sans-serif',
-                        textAlign: 'center',
-                        textVerticalAlign: 'middle'
-                    },
-                    silent: true
-                }]
-            },
             series: {
                 type: 'sunburst',
                 nodeClick: false,
@@ -442,7 +422,10 @@
                     borderRadius: 8
                 },
                 label: {
-                    formatter: '{b}',
+                    // NEW: Bulletproof rule to force ECharts native label to stay blank for the center node
+                    formatter: function (info) {
+                        return info.name === 'ME' ? '' : info.name;
+                    },
                     color: '#ffffff',
                     textBorderColor: 'rgba(0,0,0,0.1)',
                     textBorderWidth: 1,
