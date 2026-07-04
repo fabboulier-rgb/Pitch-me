@@ -421,9 +421,7 @@
                     borderRadius: 8
                 },
                 label: {
-                    formatter: function (info) {
-                        return (info.name === 'ME' || info.name === 'RG') ? '' : info.name;
-                    },
+                    formatter: '{b}', // Standard ECharts token: just prints the node name (which is empty for the hub!)
                     color: '#ffffff',
                     textBorderColor: 'rgba(0,0,0,0.1)',
                     textBorderWidth: 1,
