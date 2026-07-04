@@ -437,7 +437,8 @@
                     borderRadius: 8
                 },
                 label: {
-                    formatter: function (info) { return info.name; },
+                    // This rule intercepts the "ME" node and forces it to render blank
+                    formatter: function (info) { return info.name === 'ME' ? '' : info.name; },
                     color: '#ffffff',
                     textBorderColor: 'rgba(0,0,0,0.1)',
                     textBorderWidth: 1,
