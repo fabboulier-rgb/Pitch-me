@@ -123,7 +123,7 @@
         const portfolioData = [
             {
                 name: 'ME',
-                itemStyle: { color: '#1E293B' }, // Deep Slate
+                itemStyle: { color: '#1E293B' }, // Deep Slate (Center Hub)
                 details: {
                     name: "Romain Gaumont",
                     title: "Project, Data, Tool & Process Lead | Quality Industrialization & IT Integration",
@@ -132,8 +132,32 @@
                 },
                 children: [
                     {
+                        name: 'Builder DNA',
+                        itemStyle: { color: '#6D28D9' }, // Rich Violet (Inner Ring)
+                        label: { rotate: 60 }, 
+                        details: {
+                            title: 'Agile Execution & Builder DNA',
+                            desc: "Rapid technical prototyping, venture building, and independent operational execution.",
+                            skills: ["AI-Assisted Prototyping", "Legal Incorporation", "Crisis Management"]
+                        },
+                        children: [
+                            {
+                                name: 'Crisis AI', value: 1.33, itemStyle: { color: '#7C3AED' }, // Vibrant Purple
+                                details: { title: 'Crisis Tooling (Hormuz)', category: "Agile Execution & Rapid Prototyping", problem: "The Strait of Hormuz blockade created urgent supply chain disruption. Executive leadership needed ground-truth field data instantly to assess risk.", architecture: "Vibe-coded via Gemini to rapidly prototype a custom AppScript web app, using Google Sheets as a lean database. Captured real-time supplier comments to dynamically feed automated 'What-If' models in Looker Studio.", impact: "Deployed in under 48 hours. Translated raw supplier inputs into predictive cost models, delivering actionable financial intelligence directly to Group Finance and COMEX.", quote: "In the startup world, speed to execution is everything. I don't wait for IT; I use AI to rapidly prototype. I bring this builder mentality to Complir.", imageUrl: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=400&h=250&fit=crop" }
+                            },
+                            {
+                                name: 'Fai-D App', value: 1.33, itemStyle: { color: '#8B5CF6' }, // Soft Purple
+                                details: { title: 'Fai-D Transit PWA', category: "Rapid Tech Development", problem: "Identified severe UX friction in existing Hong Kong transit applications and saw an opportunity to build a leaner, faster alternative.", architecture: "Vibe-coded 'Fai-D' entirely from scratch. Leveraged modern, lightweight deployment stacks including GitHub and Vercel to build a Progressive Web App (PWA).", impact: "Successfully deployed a fully functional transit PWA to the live market, demonstrating end-to-end technical execution capabilities.<br><br><a href='https://hk-bus-omega.vercel.app/' target='_blank' class='inline-flex items-center gap-1.5 text-brand-600 hover:text-brand-800 transition-colors underline'><i class='fa-solid fa-arrow-up-right-from-square text-sm'></i> Fai-D - HK Transit App</a>", quote: "I don't just write technical requirements for developers; I have the hands-on capability to build, iterate, and deploy the MVP myself.", imageUrl: "https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=400&h=250&fit=crop" }
+                            },
+                            {
+                                name: 'HK Entities', value: 1.33, itemStyle: { color: '#4F46E5' }, // Deep Indigo
+                                details: { title: 'HK Corporate Incorporation', category: "Entrepreneurial Execution & Legal Setup", problem: "Needed to establish formal, compliant legal structures to operate independent commercial ventures in the APAC region.", architecture: "Navigated the complexities of the Hong Kong corporate ecosystem entirely from scratch, managing legal compliance, corporate registry, and banking setups.", impact: "Successfully incorporated and managed two distinct businesses: a limited entity (currently dormant) and a newly active wine trading venture.", quote: "I don't just think like an operator; I think like a founder. I have the exact execution DNA and legal know-how needed to independently launch and run Complir's APAC hub.", imageUrl: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=400&h=250&fit=crop" }
+                            }
+                        ]
+                    },
+                    {
                         name: 'Compliance',
-                        itemStyle: { color: '#1D4ED8' }, // Royal Blue
+                        itemStyle: { color: '#1D4ED8' }, // Royal Blue (Inner Ring)
                         label: { rotate: -60 }, 
                         details: {
                             title: 'Enterprise Quality & Compliance',
@@ -154,14 +178,14 @@
                                 details: { title: 'The EPR Logic Engine', category: "Regulatory Automation & Data Engineering", problem: "European Eco-taxes (EPR) required massive manual data input from cross-functional teams to determine correct tax brackets.", architecture: "Built an automated workflow using App Scripts and Big Query. Engineered a dynamic decision tree to automatically assign tax status based on product composition.", impact: "Replaced manual data entry with an automated logic engine, processing thousands of SKUs instantly and establishing a Single Source of Truth (SSOT) that eliminated cross-functional bottlenecks.", quote: "I know how to build the logic gates. I built these decision trees manually—I know exactly how to help your engineers train the AI to do it instantly.", imageUrl: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=400&h=250&fit=crop" }
                             },
                             {
-                                name: 'ESG', value: 1, itemStyle: { color: '#0EA5E9' }, // Sky Blue
+                                name: 'ESG', value: 1, itemStyle: { color: '#0EA5E9' }, // Sky Blue (Gradient Completion)
                                 details: { title: 'Eco-Packaging (ESG)', category: "ESG Scale & Data Validation", problem: "Strict ESG and Eco-tax reporting was largely based on assumptions rather than ground-truth facts, creating massive compliance risk.", architecture: "Engineered a pipeline parsing supplier Excel uploads directly into a centralized database, architecting the transition to 3rd-party validation.", impact: "Replaced assumption-based reporting with a high-confidence, fact-based data ecosystem. Scaled the system to track 15,000+ product references annually across 1,000+ global factories.", quote: "Complir's core value is moving enterprises from assumption-based compliance to ground-truth data. I have built the exact workflows needed to do this.", imageUrl: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=400&h=250&fit=crop" }
                             }
                         ]
                     },
                     {
                         name: 'Architecture',
-                        itemStyle: { color: '#0F766E' }, // Deep Teal
+                        itemStyle: { color: '#0F766E' }, // Deep Teal (Inner Ring)
                         details: {
                             title: 'Enterprise Architecture',
                             desc: "Designing data pipelines, Single Sources of Truth (SSOT), and enterprise dashboards that drive executive decisions.",
@@ -175,30 +199,6 @@
                             {
                                 name: 'SSOT Dashboard', value: 2, itemStyle: { color: '#059669' }, // Emerald
                                 details: { title: 'Quality Control Tower', category: "Enterprise Scale & Data Architecture", problem: "Fragmented legacy data prevented real-time visibility into global quality status, delaying engineering priorities and blocking autonomous operational decision-making.", architecture: "Supervised a complete rebuild of data mapping and warehousing. Architected a portfolio of tiered dashboards serving all levels—from daily operators tracking ETDs and pending tasks, to SteerCo executives monitoring high-level claims, costs, and audits.", impact: "Delivered total visibility over inspections and claims. This unprecedented level of control earned executive trust, granting the Asia team the autonomous authority to 'OK Quality' and independently unlock global shipments.", quote: "Enterprise clients don't just want a compliance tool; they want a Single Source of Truth that scales from the factory floor to the Board of Directors. I know exactly how to architect that ecosystem.", imageUrl: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=400&h=250&fit=crop" }
-                            }
-                        ]
-                    },
-                    {
-                        name: 'Builder DNA',
-                        itemStyle: { color: '#6D28D9' }, // Rich Violet
-                        label: { rotate: 60 }, 
-                        details: {
-                            title: 'Agile Execution & Builder DNA',
-                            desc: "Rapid technical prototyping, venture building, and independent operational execution.",
-                            skills: ["AI-Assisted Prototyping", "Legal Incorporation", "Crisis Management"]
-                        },
-                        children: [
-                            {
-                                name: 'Crisis AI', value: 1.33, itemStyle: { color: '#7C3AED' }, // Vibrant Purple
-                                details: { title: 'Crisis Tooling (Hormuz)', category: "Agile Execution & Rapid Prototyping", problem: "The Strait of Hormuz blockade created urgent supply chain disruption. Executive leadership needed ground-truth field data instantly to assess risk.", architecture: "Vibe-coded via Gemini to rapidly prototype a custom AppScript web app, using Google Sheets as a lean database. Captured real-time supplier comments to dynamically feed automated 'What-If' models in Looker Studio.", impact: "Deployed in under 48 hours. Translated raw supplier inputs into predictive cost models, delivering actionable financial intelligence directly to Group Finance and COMEX.", quote: "In the startup world, speed to execution is everything. I don't wait for IT; I use AI to rapidly prototype. I bring this builder mentality to Complir.", imageUrl: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=400&h=250&fit=crop" }
-                            },
-                            {
-                                name: 'Fai-D App', value: 1.33, itemStyle: { color: '#8B5CF6' }, // Soft Purple
-                                details: { title: 'Fai-D Transit PWA', category: "Rapid Tech Development", problem: "Identified severe UX friction in existing Hong Kong transit applications and saw an opportunity to build a leaner, faster alternative.", architecture: "Vibe-coded 'Fai-D' entirely from scratch. Leveraged modern, lightweight deployment stacks including GitHub and Vercel to build a Progressive Web App (PWA).", impact: "Successfully deployed a fully functional transit PWA to the live market, demonstrating end-to-end technical execution capabilities.<br><br><a href='https://hk-bus-omega.vercel.app/' target='_blank' class='inline-flex items-center gap-1.5 text-brand-600 hover:text-brand-800 transition-colors underline'><i class='fa-solid fa-arrow-up-right-from-square text-sm'></i> Fai-D - HK Transit App</a>", quote: "I don't just write technical requirements for developers; I have the hands-on capability to build, iterate, and deploy the MVP myself.", imageUrl: "https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=400&h=250&fit=crop" }
-                            },
-                            {
-                                name: 'HK Entities', value: 1.33, itemStyle: { color: '#4F46E5' }, // Deep Indigo
-                                details: { title: 'HK Corporate Incorporation', category: "Entrepreneurial Execution & Legal Setup", problem: "Needed to establish formal, compliant legal structures to operate independent commercial ventures in the APAC region.", architecture: "Navigated the complexities of the Hong Kong corporate ecosystem entirely from scratch, managing legal compliance, corporate registry, and banking setups.", impact: "Successfully incorporated and managed two distinct businesses: a limited entity (currently dormant) and a newly active wine trading venture.", quote: "I don't just think like an operator; I think like a founder. I have the exact execution DNA and legal know-how needed to independently launch and run Complir's APAC hub.", imageUrl: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=400&h=250&fit=crop" }
                             }
                         ]
                     }
@@ -422,7 +422,6 @@
                     borderRadius: 8
                 },
                 label: {
-                    // NEW: Bulletproof rule to force ECharts native label to stay blank for the center node
                     formatter: function (info) {
                         return info.name === 'ME' ? '' : info.name;
                     },
