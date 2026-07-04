@@ -436,7 +436,9 @@
                     borderRadius: 8
                 },
                 label: {
-                    formatter: '{b}',
+                    formatter: function (info) { 
+                        return info.name === 'ME' ? '' : info.name; 
+                    },
                     color: '#ffffff',
                     textBorderColor: 'rgba(0,0,0,0.1)',
                     textBorderWidth: 1,
