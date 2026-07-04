@@ -405,12 +405,11 @@
                     `;
                 }
             },
-            // NEW: Independent graphic overlay for perfect center alignment
             graphic: {
                 elements: [{
                     type: 'text',
                     left: 'center',
-                    top: '52%', // Matches the chart center exactly
+                    top: '52%',
                     z: 10,
                     style: {
                         text: 'ME',
@@ -421,7 +420,7 @@
                         textAlign: 'center',
                         textVerticalAlign: 'middle'
                     },
-                    silent: true // Allows clicks to pass through to the circle underneath
+                    silent: true
                 }]
             },
             series: {
@@ -429,7 +428,7 @@
                 nodeClick: false,
                 data: portfolioData,
                 radius: ['0%', '85%'],
-                center: ['50%', '52%'], // Matches the graphic top exactly
+                center: ['50%', '52%'],
                 sort: null,
                 itemStyle: {
                     borderWidth: 3,
@@ -437,8 +436,7 @@
                     borderRadius: 8
                 },
                 label: {
-                    // This rule intercepts the "ME" node and forces it to render blank
-                    formatter: function (info) { return info.name === 'ME' ? '' : info.name; },
+                    formatter: '{b}',
                     color: '#ffffff',
                     textBorderColor: 'rgba(0,0,0,0.1)',
                     textBorderWidth: 1,
@@ -451,7 +449,6 @@
                         // Layer 0: ME
                         r0: '0%', r: '18%', 
                         label: {
-                            formatter: '', // <--- This bulletproofs it and kills the ghost text
                             show: false
                         },
                         itemStyle: { shadowBlur: 20, shadowColor: 'rgba(0,0,0,0.1)' }
