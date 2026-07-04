@@ -119,7 +119,7 @@
         const portfolioData = [
             {
                 name: 'ME',
-                itemStyle: { color: '#0f172a' },
+                itemStyle: { color: '#1E293B' }, // Deep Slate
                 label: { 
                     show: false,
                     color: 'transparent',
@@ -135,7 +135,7 @@
                 children: [
                     {
                         name: 'Compliance',
-                        itemStyle: { color: '#1e40af' }, // Deep Blue 800
+                        itemStyle: { color: '#1D4ED8' }, // Royal Blue
                         label: { rotate: -60 }, 
                         details: {
                             title: 'Enterprise Quality & Compliance',
@@ -144,26 +144,26 @@
                         },
                         children: [
                             {
-                                name: 'Marking\nDB', value: 1, itemStyle: { color: '#1d4ed8' }, // Blue 700
+                                name: 'Marking\nDB', value: 1, itemStyle: { color: '#2563EB' }, // Vibrant Blue
                                 details: { title: 'The Marking Database', category: "Marking Management & Digitization", problem: "Managing mandatory compliance markings across multiple regions was highly fragmented, creating massive market-entry risks.", architecture: "Acted as the main tech translator bridging external IT developers and internal operational teams to digitize over 1,000 markings in 12 languages.", impact: "Successfully launched for 50 daily users, significantly decreasing error rates and saving on translation costs. Established a robust database enabling seamless reporting for GPSR safety marking requirements.", quote: "I know Complir just built this exact feature into its platform. I know the enterprise use-case inside and out because I already built the internal version of it.", imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=400&h=250&fit=crop" }
                             },
                             {
-                                name: 'Market Entry', value: 1, itemStyle: { color: '#2563eb' }, // Blue 600
+                                name: 'Market Entry', value: 1, itemStyle: { color: '#3B82F6' }, // Bright Blue
                                 details: { title: 'Growth Market Quality Launch', category: "Regulatory Logic Research and Application", problem: "Rapid expansion into complex markets lacked a centralised process and documentation to map local laws to Asian supplier outputs.", architecture: "Mapped 10+ local laws to granular product categories. Built document control matrices and engineered risk-assessment logic to evaluate non-compliance.", impact: "Enabled frictionless cross-border market entry for thousands of SKUs, eliminating customs blockages.", quote: "I spent years manually building the exact regulatory logic trees and risk-analysis frameworks Complir’s AI is designed to automate.", imageUrl: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=400&h=250&fit=crop" }
                             },
                             {
-                                name: 'EPR Engine', value: 1, itemStyle: { color: '#3b82f6' }, // Blue 500
+                                name: 'EPR Engine', value: 1, itemStyle: { color: '#0284C7' }, // Ocean Blue
                                 details: { title: 'The EPR Logic Engine', category: "Regulatory Automation & Data Engineering", problem: "European Eco-taxes (EPR) required massive manual data input from cross-functional teams to determine correct tax brackets.", architecture: "Built an automated workflow using App Scripts and Big Query. Engineered a dynamic decision tree to automatically assign tax status based on product composition.", impact: "Replaced manual data entry with an automated logic engine, processing thousands of SKUs instantly and establishing a Single Source of Truth (SSOT) that eliminated cross-functional bottlenecks.", quote: "I know how to build the logic gates. I built these decision trees manually—I know exactly how to help your engineers train the AI to do it instantly.", imageUrl: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=400&h=250&fit=crop" }
                             },
                             {
-                                name: 'ESG', value: 1, itemStyle: { color: '#0284c7' }, // Sky 600
+                                name: 'ESG', value: 1, itemStyle: { color: '#0EA5E9' }, // Sky Blue
                                 details: { title: 'Eco-Packaging (ESG)', category: "ESG Scale & Data Validation", problem: "Strict ESG and Eco-tax reporting was largely based on assumptions rather than ground-truth facts, creating massive compliance risk.", architecture: "Engineered a pipeline parsing supplier Excel uploads directly into a centralized database, architecting the transition to 3rd-party validation.", impact: "Replaced assumption-based reporting with a high-confidence, fact-based data ecosystem. Scaled the system to track 15,000+ product references annually across 1,000+ global factories.", quote: "Complir's core value is moving enterprises from assumption-based compliance to ground-truth data. I have built the exact workflows needed to do this.", imageUrl: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=400&h=250&fit=crop" }
                             }
                         ]
                     },
                     {
                         name: 'Architecture',
-                        itemStyle: { color: '#047857' }, // Deep Emerald 700
+                        itemStyle: { color: '#0F766E' }, // Deep Teal
                         details: {
                             title: 'Enterprise Architecture',
                             desc: "Designing data pipelines, Single Sources of Truth (SSOT), and enterprise dashboards that drive executive decisions.",
@@ -171,18 +171,18 @@
                         },
                         children: [
                             {
-                                name: 'Costing', value: 2, itemStyle: { color: '#059669' }, // Emerald 600
+                                name: 'Costing', value: 2, itemStyle: { color: '#0D9488' }, // Vibrant Teal
                                 details: { title: 'Enterprise Costing Platform', category: "Value Realization & Data Pipelines", problem: "Cost breakdowns were heavily manual, preventing the executive board from tracking market evolution and purchasing performance.", architecture: "Co-built an automated end-to-end data pipeline merging supplier uploads with live API market data via AppScripts and Tableau, successfully onboarding 250+ users across 5 countries (EU and APAC).", impact: "Secured over $25M in negotiation savings across 15,000+ SKUs and 1,000+ suppliers. Leveraged this new data ecosystem to generate automated analytics and a monthly Cost Driver newsletter sent directly to the Board of Directors.", quote: "I know how to extract raw, messy supplier data, run automated validation, and turn it into enterprise dashboards that drive massive ROI.", imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=400&h=250&fit=crop" }
                             },
                             {
-                                name: 'SSOT Dashboard', value: 2, itemStyle: { color: '#10b981' }, // Emerald 500
+                                name: 'SSOT Dashboard', value: 2, itemStyle: { color: '#059669' }, // Emerald
                                 details: { title: 'Quality Control Tower', category: "Enterprise Scale & Data Architecture", problem: "Fragmented legacy data prevented real-time visibility into global quality status, delaying engineering priorities and blocking autonomous operational decision-making.", architecture: "Supervised a complete rebuild of data mapping and warehousing. Architected a portfolio of tiered dashboards serving all levels—from daily operators tracking ETDs and pending tasks, to SteerCo executives monitoring high-level claims, costs, and audits.", impact: "Delivered total visibility over inspections and claims. This unprecedented level of control earned executive trust, granting the Asia team the autonomous authority to 'OK Quality' and independently unlock global shipments.", quote: "Enterprise clients don't just want a compliance tool; they want a Single Source of Truth that scales from the factory floor to the Board of Directors. I know exactly how to architect that ecosystem.", imageUrl: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=400&h=250&fit=crop" }
                             }
                         ]
                     },
                     {
                         name: 'Builder DNA',
-                        itemStyle: { color: '#5b21b6' }, // Deep Violet 800
+                        itemStyle: { color: '#6D28D9' }, // Rich Violet
                         label: { rotate: 60 }, 
                         details: {
                             title: 'Agile Execution & Builder DNA',
@@ -191,15 +191,15 @@
                         },
                         children: [
                             {
-                                name: 'Crisis AI', value: 1.33, itemStyle: { color: '#6d28d9' }, // Violet 700
+                                name: 'Crisis AI', value: 1.33, itemStyle: { color: '#7C3AED' }, // Vibrant Purple
                                 details: { title: 'Crisis Tooling (Hormuz)', category: "Agile Execution & Rapid Prototyping", problem: "The Strait of Hormuz blockade created urgent supply chain disruption. Executive leadership needed ground-truth field data instantly to assess risk.", architecture: "Vibe-coded via Gemini to rapidly prototype a custom AppScript web app, using Google Sheets as a lean database. Captured real-time supplier comments to dynamically feed automated 'What-If' models in Looker Studio.", impact: "Deployed in under 48 hours. Translated raw supplier inputs into predictive cost models, delivering actionable financial intelligence directly to Group Finance and COMEX.", quote: "In the startup world, speed to execution is everything. I don't wait for IT; I use AI to rapidly prototype. I bring this builder mentality to Complir.", imageUrl: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=400&h=250&fit=crop" }
                             },
                             {
-                                name: 'Fai-D App', value: 1.33, itemStyle: { color: '#7c3aed' }, // Violet 600
+                                name: 'Fai-D App', value: 1.33, itemStyle: { color: '#8B5CF6' }, // Soft Purple
                                 details: { title: 'Fai-D Transit PWA', category: "Rapid Tech Development", problem: "Identified severe UX friction in existing Hong Kong transit applications and saw an opportunity to build a leaner, faster alternative.", architecture: "Vibe-coded 'Fai-D' entirely from scratch. Leveraged modern, lightweight deployment stacks including GitHub and Vercel to build a Progressive Web App (PWA).", impact: "Successfully deployed a fully functional transit PWA to the live market, demonstrating end-to-end technical execution capabilities.<br><br><a href='https://hk-bus-omega.vercel.app/' target='_blank' class='inline-flex items-center gap-1.5 text-brand-600 hover:text-brand-800 transition-colors underline'><i class='fa-solid fa-arrow-up-right-from-square text-sm'></i> Fai-D - HK Transit App</a>", quote: "I don't just write technical requirements for developers; I have the hands-on capability to build, iterate, and deploy the MVP myself.", imageUrl: "https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=400&h=250&fit=crop" }
                             },
                             {
-                                name: 'HK Entities', value: 1.33, itemStyle: { color: '#8b5cf6' }, // Violet 500
+                                name: 'HK Entities', value: 1.33, itemStyle: { color: '#4F46E5' }, // Deep Indigo
                                 details: { title: 'HK Corporate Incorporation', category: "Entrepreneurial Execution & Legal Setup", problem: "Needed to establish formal, compliant legal structures to operate independent commercial ventures in the APAC region.", architecture: "Navigated the complexities of the Hong Kong corporate ecosystem entirely from scratch, managing legal compliance, corporate registry, and banking setups.", impact: "Successfully incorporated and managed two distinct businesses: a limited entity (currently dormant) and a newly active wine trading venture.", quote: "I don't just think like an operator; I think like a founder. I have the exact execution DNA and legal know-how needed to independently launch and run Complir's APAC hub.", imageUrl: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=400&h=250&fit=crop" }
                             }
                         ]
@@ -207,7 +207,7 @@
                 ]
             }
         ];
-
+        
         // --- 2. PANEL RENDER LOGIC ---
         function renderPanelContent(data, level, parentName) {
             const contentDiv = document.getElementById('panel-content');
