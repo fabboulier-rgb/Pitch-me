@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Compliance Execution | Interactive Portfolio</title>
+    <title>The Enterprise Integration Engine | Interactive Pitch Portfolio</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -123,12 +123,13 @@
         // --- 1. DATA STRUCTURE ---
         const portfolioData = [
             {
-                name: '',
+                // Blank name starves ECharts renderer so no text ghosts behind the HTML overlay
+                name: '', 
                 itemStyle: { color: '#1E293B' }, 
                 details: {
                     name: "Romain Gaumont",
-                    title: "Project, Data, Tool & Process Lead | Quality Industrialization & IT Integration",
-                    background: "Over a decade of experience architecting and deploying complex enterprise systems. Proven track record bridging technical IT teams and cross-functional operational stakeholders to drive high adoption and value realization.",
+                    title: "Cross-Continental Deployment Leader | EU-APAC Enterprise Bridge",
+                    background: "A cross-continental orchestrator specialized in connecting the dots between European enterprise governance and Asian supply chain execution. Over a decade of building the relational and technical architecture needed to bridge two distinct corporate cultures—translating high-level western regulatory frameworks into ground-truth operational adoption on Asian factory floors.",
                     education: "Master's in Design & Mechanical Engineering  • UTBM • France"
                 },
                 children: [
@@ -147,7 +148,7 @@
                             },
                             {
                                 name: 'Market Entry', value: 1, itemStyle: { color: '#3B82F6' }, 
-                                details: { title: 'Growth Market Quality Launch', category: "Regulatory Logic Research and Application", problem: "Rapid expansion into complex markets lacked a centralised process and documentation to map local laws to Asian supplier outputs.", architecture: "Mapped 10+ local laws to granular product categories. Built document control matrices and engineered risk-assessment logic to evaluate non-compliance.", impact: "Enabled frictionless cross-border market entry for thousands of SKUs, eliminating customs blockages.", quote: "I spent years manually building the exact regulatory logic trees and risk-analysis frameworks Complir’s AI is designed to automate.", imageUrl: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=400&h=250&fit=crop" }
+                                details: { title: 'Growth Market Regulatory GTM', category: "Cross-Cultural Technical Translation", problem: "Strict western legislative requirements often get completely lost in translation when passed down to Asian manufacturing nodes, causing friction, border blockages, and supply chain breakdowns.", architecture: "Acted as the human interface between European corporate legal demands and Asian production realities. Decoded and structured complex cross-border criteria into actionable, localized factory-floor logic trees.", impact: "Eliminated customs bottlenecks and compliance discrepancies across major Asian supply hubs for thousands of high-value references.", quote: "Compliance software only works if the people on both ends of the globe trust it and understand it. My core strength is managing that human friction—bridging the gap between a conservative Asian factory floor and a highly demanding European boardroom.", imageUrl: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=400&h=250&fit=crop" }
                             },
                             {
                                 name: 'EPR Engine', value: 1, itemStyle: { color: '#60A5FA' }, 
@@ -193,11 +194,11 @@
                             },
                             {
                                 name: 'Fai-D App', value: 1, itemStyle: { color: '#9333EA' }, 
-                                details: { title: 'Fai-D Transit PWA', category: "Rapid Tech Development", problem: "Identified severe UX friction in existing Hong Kong transit applications and saw an opportunity to build a leaner, faster alternative.", architecture: "Vibe-coded 'Fai-D' entirely from scratch. Leveraged modern, lightweight deployment stacks including GitHub and Vercel to build a Progressive Web App (PWA).", impact: "Successfully deployed a fully functional transit PWA to the live market, demonstrating end-to-end technical execution capabilities.<br><br><a href='https://hk-bus-omega.vercel.app/' target='_blank' class='inline-flex items-center gap-1.5 text-brand-600 hover:text-brand-800 transition-colors underline'><i class='fa-solid fa-arrow-up-right-from-square text-sm'></i> View Live Fai-D App</a>", quote: "I don't just write technical requirements for developers; I have the hands-on capability to build, iterate, and deploy the MVP myself.", imageUrl: "https://raw.githubusercontent.com/fabboulier-rgb/Pitch-me/92f7abcfc260301f0ccb0419434ed91be16048bf/unnamed%20(1).png" }
+                                details: { title: 'Fai-D Transit PWA', category: "Rapid Tech Development", problem: "Identified severe UX friction in existing Hong Kong transit applications and saw an opportunity to build a leaner, faster alternative.", architecture: "Vibe-coded 'Fai-D' entirely from scratch. Leveraged modern, lightweight deployment stacks including GitHub and Vercel to build a Progressive Web App (PWA).", impact: "Successfully deployed a fully functional transit PWA to the live market, demonstrating end-to-end technical execution capabilities.<br><br><a href='https://hk-bus-omega.vercel.app/' target='_blank' class='inline-flex items-center gap-1.5 text-brand-600 hover:text-brand-800 transition-colors underline'><i class='fa-solid fa-arrow-up-right-from-square text-sm'></i> View Live Fai-D App</a>", quote: "I don't just write technical requirements for developers; I have the hands-on capability to build, iterate, and deploy the MVP myself.", imageUrl: "https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=400&h=250&fit=crop" }
                             },
                             {
                                 name: 'HK Entities', value: 1, itemStyle: { color: '#A855F7' }, 
-                                details: { title: 'HK Corporate Incorporation', category: "Entrepreneurial Execution & Legal Setup", problem: "Needed to establish formal, compliant legal structures to operate independent commercial ventures in the APAC region.", architecture: "Navigated the complexities of the Hong Kong corporate ecosystem entirely from scratch, managing legal compliance, corporate registry, and banking setups.", impact: "Successfully incorporated and managed two distinct businesses: a limited entity (currently dormant) and a newly active wine trading venture.", quote: "I don't just think like an operator; I think like a founder. I have the exact execution DNA and legal know-how needed to independently launch and run Complir's APAC hub.", imageUrl: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=400&h=250&fit=crop" }
+                                details: { title: 'HK Corporate Incorporation', category: "Entrepreneurial Execution & Legal Setup", problem: "Establishing a formal presence to operate commercial ventures in the APAC region requires navigating complex corporate registration and localized compliance.", architecture: "Navigated the Hong Kong corporate ecosystem from scratch, managing the formal legal compliance, corporate registry requirements, and banking setups.", impact: "Successfully incorporated and managed two distinct businesses: a limited enterprise and an active wine trading venture.", quote: "I don't just think like an operator; I think like a founder. Having personally executed the setup, registration, and management of two distinct companies on the ground in Hong Kong, I understand the real-world administrative and structural realities of the local market. I am ready to help anchor Complir's APAC footprint with that practical experience on Day 1.", imageUrl: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=400&h=250&fit=crop" }
                             }
                         ]
                     }
@@ -421,7 +422,7 @@
                     borderRadius: 8
                 },
                 label: {
-                    formatter: '{b}', // Standard ECharts token: just prints the node name (which is empty for the hub!)
+                    formatter: '{b}',
                     color: '#ffffff',
                     textBorderColor: 'rgba(0,0,0,0.1)',
                     textBorderWidth: 1,
@@ -431,7 +432,7 @@
                 levels: [
                     {}, 
                     {
-                        // Layer 0: ME
+                        // Layer 0: Hub
                         r0: '0%', r: '18%', 
                         itemStyle: { shadowBlur: 20, shadowColor: 'rgba(0,0,0,0.1)' }
                     },
