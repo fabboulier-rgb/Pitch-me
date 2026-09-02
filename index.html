@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Romain Gaumont | ActAI Interactive Pitch Portfolio</title>
+    <title>Romain Gaumont | ActAI Interactive Pitch</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,6 +12,19 @@
     
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=YOUR_GA_MEASUREMENT_ID"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'YOUR_GA_MEASUREMENT_ID');
+        function trackEvent(eventName, eventParams = {}) {
+            if (typeof gtag === 'function') {
+                gtag('event', eventName, eventParams);
+            }
+        }
+    </script>
 
     <script>
         tailwind.config = {
@@ -120,7 +133,7 @@
                 children: [
                     {
                         name: 'Proactive AI',
-                        itemStyle: { color: '#6D28D9' }, // Violet for Tech/AI
+                        itemStyle: { color: '#6D28D9' }, 
                         details: {
                             title: 'Agile Execution & Builder DNA',
                             desc: "Designing and shipping proactive applications and data interfaces that require minimal prompting, solving real-world challenges independently.",
@@ -143,7 +156,7 @@
                     },
                     {
                         name: 'Data Ecosystems',
-                        itemStyle: { color: '#1D4ED8' }, // Blue for Data/Ecosystems
+                        itemStyle: { color: '#1D4ED8' }, 
                         details: {
                             title: 'Architecture & Long-Running Workflows',
                             desc: "Building persistent data pipelines and centralized dashboards that eliminate manual errands and reduce hallucinations in corporate data.",
@@ -166,7 +179,7 @@
                     },
                     {
                         name: 'Strategic Execution',
-                        itemStyle: { color: '#0F766E' }, // Emerald for Business/Operations
+                        itemStyle: { color: '#0F766E' }, 
                         details: {
                             title: 'Business Growth & High Ownership',
                             desc: "Taking deep ownership of cross-functional projects, from corporate legal setup to multi-million dollar vendor negotiations.",
@@ -201,7 +214,7 @@
                     <div class="flex flex-col h-full animate-fade-in">
                         <div class="flex items-center gap-4 mb-6 shrink-0">
                             <div class="w-20 h-20 rounded-full bg-slate-100 border-2 border-slate-200 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
-                                <img src="https://ui-avatars.com/api/?name=RG&background=1e293b&color=ffffff" alt="Profile" class="w-full h-full object-cover" />
+                                <img src="https://raw.githubusercontent.com/fabboulier-rgb/Pitch-me/3869acf464acffd1c0dd100c0c2d0b932c7b0bc4/Screenshot%202026-06-17%20224043.jpg" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=RG&background=1e293b&color=ffffff';" alt="Profile" class="w-full h-full object-cover" />
                             </div>
                             <div>
                                 <h3 class="text-2xl font-black text-slate-900 leading-tight">${data.details.name}</h3>
@@ -220,17 +233,16 @@
                         </div>
                         
                         <div class="mt-6 pt-6 border-t border-slate-100 flex-grow flex flex-col min-h-[350px]">
-                            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fa-solid fa-file-lines"></i> High-Density Output</h4>
+                            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fa-solid fa-file-lines"></i> CV Preview</h4>
                             
-                            <div class="w-full flex-grow bg-slate-50 p-4 rounded-xl overflow-y-auto border border-slate-200 mb-4 shadow-inner">
-                                <ul class="list-disc pl-5 text-sm text-slate-700 space-y-2 font-medium">
-                                    <li>13 years driving enterprise execution and digital ecosystems for a Fortune 500 retailer.</li>
-                                    <li>Independent developer of 'Fai-D', a live Android/PWA transit application.</li>
-                                    <li>Rapid prototyper leveraging GenAI to 'vibe-code' operational web apps.</li>
-                                    <li>Track record of $25M+ in savings through automated data pipelines.</li>
-                                    <li>Founder mindset: Navigated local laws to establish two commercial entities in Hong Kong.</li>
-                                </ul>
+                            <div class="w-full flex-grow bg-slate-50 rounded-xl overflow-hidden border border-slate-200 mb-4 shadow-inner relative">
+                                <iframe src="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/fabboulier-rgb/Pitch-me/72e93daa9f7f2edb3b3995957396aa2422da41ad/GAUMONT%20ROMAIN%20-%20Resume%20-%20July%202026.pdf&embedded=true" class="absolute inset-0 w-full h-full" title="CV Preview"></iframe>
                             </div>
+                            
+                            <a href="https://raw.githubusercontent.com/fabboulier-rgb/Pitch-me/72e93daa9f7f2edb3b3995957396aa2422da41ad/GAUMONT%20ROMAIN%20-%20Resume%20-%20July%202026.pdf" target="_blank" download onclick="trackEvent('download_cv', { document_name: 'Resume' })" class="group shrink-0 flex items-center justify-center gap-3 w-full bg-slate-900 text-white font-bold py-3.5 px-4 rounded-xl hover:bg-brand-600 transition-all shadow-lg hover:shadow-brand-500/30">
+                                <i class="fa-solid fa-file-arrow-down text-lg group-hover:scale-110 transition-transform"></i> 
+                                Download CV
+                            </a>
                         </div>
                     </div>
                 `;
