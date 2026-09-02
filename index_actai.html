@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Romain Gaumont | ActAI Interactive Pitch Portfolio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f8fafc;
+            overflow: hidden;
+        }
+
+        .echarts-tooltip {
+            box-shadow: none !important;
+            background: transparent !important;
+            border: none !important;
+            padding: 0 !important;
+        }
+
+        @keyframes subtlePulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+        .pulse-icon {
+            animation: subtlePulse 3s infinite ease-in-out;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="flex text-slate-800 h-screen w-full relative">
+
+    <div id="info-panel" class="fixed z-50 bg-white shadow-[0_0_40px_rgba(0,0,0,0.1)] transition-transform duration-500 ease-out flex flex-col
+        md:top-0 md:left-0 md:w-[400px] md:h-screen md:-translate-x-full
+        bottom-0 left-0 w-full h-[65vh] translate-y-full md:translate-y-0 rounded-t-3xl md:rounded-none">
+        
+        <div class="flex justify-end p-4 pb-0 shrink-0">
+            <button onclick="closePanel()" class="w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-800 transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="panel-content" class="flex-grow overflow-y-auto px-8 pb-8 pt-2 flex flex-col">
+        </div>
+    </div>
+
+    <div id="layout-container" class="relative w-full h-full overflow-hidden">
+        
+        <div id="main-header" class="absolute top-0 left-0 w-full p-6 md:p-8 z-10 pointer-events-none flex justify-between items-start transition-opacity duration-300">
+            <div class="pointer-events-auto max-w-xl">
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-10 h-10 rounded-lg bg-brand-600 text-white flex items-center justify-center shadow-lg pulse-icon shrink-0">
+                        <i class="fa-solid fa-microchip text-xl"></i>
+                    </div>
+                    <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900">The ActAI Execution</h1>
+                </div>
+                <p class="text-slate-600 font-medium text-sm md:text-base mb-1">Architecting Proactive Ecosystems & Strategic Operations</p>
+                <div class="pointer-events-auto mt-3 hidden md:inline-flex items-center gap-2 bg-white/60 backdrop-blur border border-slate-200 rounded-full px-3 py-1.5 text-xs font-semibold text-slate-600">
+                    <i class="fa-solid fa-hand-pointer text-brand-600"></i> Click any slice for strategic builds
+                </div>
+            </div>
+        </div>
+
+        <div id="chart-transform-wrapper" class="absolute inset-0 w-full h-full transition-transform duration-500 ease-out origin-center flex items-center justify-center">
+            <div id="chart-container" class="w-full h-full max-w-[1200px] max-h-[1200px]"></div>
+            
+            <div class="absolute pointer-events-none select-none text-center" style="top: 52%; left: 50%; transform: translate(-50%, -50%); z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <div class="text-white text-[28px] font-black tracking-wide font-sans leading-none block">ME</div>
+                <div class="text-slate-400 text-[13px] font-bold tracking-wider font-sans mt-2 leading-none block">RG</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. DATA STRUCTURE ---
+        const portfolioData = [
+            {
+                name: '', 
+                itemStyle: { color: '#1E293B' }, 
+                details: {
+                    name: "Romain Gaumont",
+                    title: "Strategic Initiatives & AI Product Lead | Zero-to-One Builder",
+                    background: "I blend 13 years of Fortune 500 operational execution with a hands-on 'Builder DNA'. I don't wait for IT to solve problems—I build proactive, AI-native ecosystems, automate long-running workflows, and deploy live apps myself. My mission is to organize complex enterprise chaos into simple, reliable interfaces.",
+                    education: "Master's in Mechanical Engineering Design • UTBM • France"
+                },
+                children: [
+                    {
+                        name: 'Proactive AI',
+                        itemStyle: { color: '#6D28D9' }, // Violet for Tech/AI
+                        details: {
+                            title: 'Agile Execution & Builder DNA',
+                            desc: "Designing and shipping proactive applications and data interfaces that require minimal prompting, solving real-world challenges independently.",
+                            skills: ["AI-Assisted Prototyping", "Frontend Architecture", "Vercel / GitHub Deployment"]
+                        },
+                        children: [
+                            {
+                                name: 'Fai-D\nApp', value: 1, itemStyle: { color: '#9333EA' }, 
+                                details: { title: 'Fai-D Transit App', category: "Live App Deployment", problem: "Hong Kong transit apps were incredibly frustrating, cluttered, and required too much user input to get simple route information.", architecture: "I vibe-coded 'Fai-D' completely from scratch. I built a lightweight, proactive Progressive Web App (PWA) using GitHub, Vercel, and modern UI frameworks.", impact: "I successfully deployed a fully working transit app to the Google Play Store, proving my ability to execute an entire software lifecycle from UX requirements to live MVP.<br><br><a href='https://hk-bus-omega.vercel.app/' target='_blank' class='inline-flex items-center gap-1.5 text-violet-600 hover:text-violet-800 transition-colors underline font-bold mt-2'><i class='fa-solid fa-arrow-up-right-from-square text-sm'></i> View Live Fai-D App</a>", quote: "ActAI needs people with high ownership. I don't just write requirements for engineers; I have the technical depth to build, test, and ship the MVP myself.", imageUrl: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=400&h=250&fit=crop" }
+                            },
+                            {
+                                name: 'Crisis\nAI', value: 1, itemStyle: { color: '#7C3AED' }, 
+                                details: { title: 'Rapid Crisis Tooling', category: "Agile Execution", problem: "A geopolitical crisis blocked a major shipping strait, creating supply chain panic. Executives needed real data from the field, immediately, without complex prompting.", architecture: "I vibe-coded a custom web app using Gemini in less than 48 hours. I connected a simple database to catch live comments from our suppliers and fed it directly into our financial models.", impact: "By moving extremely fast, we turned raw, unstructured supplier panic into highly reliable cost predictions, giving the Finance team exactly what they needed.", quote: "The best products are built by small, highly capable teams moving fast. I don't wait for instructions; I build the tool to solve the problem.", imageUrl: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=400&h=250&fit=crop" }
+                            },
+                            {
+                                name: 'Interactive\nPitch', value: 1, itemStyle: { color: '#A855F7' }, 
+                                details: { title: 'The ECharts Integration Engine', category: "Zero-Prompt Interfaces", problem: "Traditional resumes are static and force the reader to do the heavy lifting to find relevant information—the opposite of a 'proactive application'.", architecture: "I engineered this exact interactive portfolio using HTML, Tailwind CSS, and Apache ECharts. It organizes complex enterprise logic into an intuitive, zero-prompt visual hierarchy.", impact: "Demonstrates my hands-on capability to manipulate JavaScript logic, structure persistent context, and deliver a highly reliable, bug-free web experience.", quote: "You are looking at my code right now. I built this interface because I believe in bringing intelligence and simplicity to the way we organize information.", imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=400&h=250&fit=crop" }
+                            }
+                        ]
+                    },
+                    {
+                        name: 'Data Ecosystems',
+                        itemStyle: { color: '#1D4ED8' }, // Blue for Data/Ecosystems
+                        details: {
+                            title: 'Architecture & Long-Running Workflows',
+                            desc: "Building persistent data pipelines and centralized dashboards that eliminate manual errands and reduce hallucinations in corporate data.",
+                            skills: ["Data Pipelines", "Workflow Automation", "Single Source of Truth"]
+                        },
+                        children: [
+                            {
+                                name: 'SSoT\nTower', value: 1, itemStyle: { color: '#2563EB' }, 
+                                details: { title: 'Quality Control Tower', category: "Persistent Context Architecture", problem: "Fragmented spreadsheets caused massive 'hallucinations' in our corporate data. Executives had no real-time, reliable view of our global operations.", architecture: "I managed a total rebuild of how we store our data. I architected a centralized Single Source of Truth (SSoT) connected to live dashboards for both factory operators and Group executives.", impact: "We established highly reliable tracking over our costs and claims. This level of data persistence built so much trust that executives empowered our team to make autonomous regional decisions.", quote: "To reduce hallucinations in AI or business, you need high reliability in your foundational data. I build systems that enforce that persistence.", imageUrl: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=400&h=250&fit=crop" }
+                            },
+                            {
+                                name: 'Costing\nEngine', value: 1, itemStyle: { color: '#3B82F6' }, 
+                                details: { title: 'Enterprise Costing Platform', category: "Data-Driven Value Realization", problem: "Breaking down raw material costs was a manual, error-prone errand that cost our teams hundreds of hours of valuable time.", architecture: "I co-led the technical design and global rollout of a digital costing platform across 5 countries, directly automating data flows between Finance, Sourcing, and Quality.", impact: "This ecosystem reduced reporting lead times by 80% and helped our teams negotiate over $25M in direct savings across 15,000+ SKUs.", quote: "I organize complex operational chaos so people can spend their time on valuable, meaningful things—like negotiating strategy rather than doing data entry.", imageUrl: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=400&h=250&fit=crop" }
+                            },
+                            {
+                                name: 'Workflow\nAuto', value: 1, itemStyle: { color: '#60A5FA' }, 
+                                details: { title: 'Eco-Packaging & ESG Logic', category: "Long-Running Workflow Automation", problem: "Validating environmental compliance (EPR) for 15,000+ products across 1,000 factories required thousands of repetitive, manual checks.", architecture: "I built automated logic workflows and data collection systems that instantly processed supplier inputs against strict European regulatory brackets.", impact: "Completely removed manual data entry. We scaled a system that autonomously tracked and validated compliance without disrupting core factory operations.", quote: "I understand how to build and maintain long-running workflows that execute real-world tasks consistently and at a massive scale.", imageUrl: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=400&h=250&fit=crop" }
+                            }
+                        ]
+                    },
+                    {
+                        name: 'Strategic Execution',
+                        itemStyle: { color: '#0F766E' }, // Emerald for Business/Operations
+                        details: {
+                            title: 'Business Growth & High Ownership',
+                            desc: "Taking deep ownership of cross-functional projects, from corporate legal setup to multi-million dollar vendor negotiations.",
+                            skills: ["Stakeholder Alignment", "Corporate Setup", "Vendor Governance"]
+                        },
+                        children: [
+                            {
+                                name: 'HK\nEntities', value: 1, itemStyle: { color: '#0D9488' }, 
+                                details: { title: 'Corporate Setup & Incorporation', category: "Entrepreneurial Execution", problem: "Establishing a new business entity in APAC requires navigating a complex maze of legal, banking, and administrative challenges.", architecture: "I took complete ownership of the incorporation process. I learned the Hong Kong corporate ecosystem from scratch, handling registry, legal compliance, and financial setup.", impact: "Successfully opened and managed two independent businesses (including an active Champagne trading venture). I know exactly how to operate and establish a footprint on the ground.", quote: "ActAI needs people who solve difficult problems. I don't just think like an employee; I think like a founder. I get the operational blockers out of the way.", imageUrl: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=400&h=250&fit=crop" }
+                            },
+                            {
+                                name: 'Tender\nExecution', value: 1, itemStyle: { color: '#059669' }, 
+                                details: { title: '$8.5M Global Tender', category: "Operations & Negotiation", problem: "We needed to drastically optimize our global auditing and inspection budgets without compromising on the quality or reliability of the results.", architecture: "I took full ownership of a massive third-party vendor tender, conducting rigorous due diligence and driving the commercial negotiations.", impact: "Secured 18% in direct cost savings (over $1.5M) while actively redesigning internal processes to eliminate administrative friction for the regional teams.", quote: "I am highly comfortable operating across different business functions, from writing code to negotiating multi-million dollar vendor contracts.", imageUrl: "https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=400&h=250&fit=crop" }
+                            },
+                            {
+                                name: 'App\nRollout', value: 1, itemStyle: { color: '#10B981' }, 
+                                details: { title: 'Compliance App Deployment', category: "Cross-Functional Leadership", problem: "Mandatory compliance markings for various countries were entirely fragmented, creating severe go-to-market risks.", architecture: "I stepped in to make the critical link between our external IT developers and the internal operations team, ensuring the tech actually solved the business need.", impact: "Successfully launched a compliance database for 50 daily users, digitizing over 1,000 product markings into 12 languages and establishing a reliable regulatory baseline.", quote: "I excel at translating complex business operations into technical requirements, and ensuring the final product actually achieves real-world task completion.", imageUrl: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=400&h=250&fit=crop" }
+                            }
+                        ]
+                    }
+                ]
+            }
+        ];
+        
+        // --- 2. PANEL RENDER LOGIC ---
+        function renderPanelContent(data, level, parentName) {
+            const contentDiv = document.getElementById('panel-content');
+            let html = '';
+
+            if (level === 2) {
+                html = `
+                    <div class="flex flex-col h-full animate-fade-in">
+                        <div class="flex items-center gap-4 mb-6 shrink-0">
+                            <div class="w-20 h-20 rounded-full bg-slate-100 border-2 border-slate-200 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
+                                <img src="https://ui-avatars.com/api/?name=RG&background=1e293b&color=ffffff" alt="Profile" class="w-full h-full object-cover" />
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-black text-slate-900 leading-tight">${data.details.name}</h3>
+                                <p class="text-sm font-bold text-brand-600 mt-1">${data.details.title}</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4 shrink-0">
+                            <div>
+                                <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1.5 flex items-center gap-2"><i class="fa-solid fa-address-card"></i> Background</h4>
+                                <p class="text-sm text-slate-700 leading-relaxed font-medium">${data.details.background}</p>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100">
+                                <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1.5 flex items-center gap-2"><i class="fa-solid fa-graduation-cap"></i> Education</h4>
+                                <p class="text-sm text-slate-700 font-medium">${data.details.education}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 pt-6 border-t border-slate-100 flex-grow flex flex-col min-h-[350px]">
+                            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fa-solid fa-file-lines"></i> High-Density Output</h4>
+                            
+                            <div class="w-full flex-grow bg-slate-50 p-4 rounded-xl overflow-y-auto border border-slate-200 mb-4 shadow-inner">
+                                <ul class="list-disc pl-5 text-sm text-slate-700 space-y-2 font-medium">
+                                    <li>13 years driving enterprise execution and digital ecosystems for a Fortune 500 retailer.</li>
+                                    <li>Independent developer of 'Fai-D', a live Android/PWA transit application.</li>
+                                    <li>Rapid prototyper leveraging GenAI to 'vibe-code' operational web apps.</li>
+                                    <li>Track record of $25M+ in savings through automated data pipelines.</li>
+                                    <li>Founder mindset: Navigated local laws to establish two commercial entities in Hong Kong.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (level === 3) {
+                const skillsHtml = data.details.skills.map(s => 
+                    `<span class="inline-block bg-slate-100 text-slate-700 text-xs px-3 py-1.5 rounded-lg mb-2 mr-2 font-semibold border border-slate-200">${s}</span>`
+                ).join('');
+
+                html = `
+                    <div class="animate-fade-in pt-4">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2"><i class="fa-solid fa-cube"></i> Core Capability</h4>
+                        <h2 class="text-3xl font-black text-slate-900 mb-4 leading-tight">${data.details.title}</h2>
+                        <p class="text-slate-600 text-[15px] leading-relaxed font-medium mb-8">${data.details.desc}</p>
+                        <div>
+                            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-3">Key Skills</h4>
+                            ${skillsHtml}
+                        </div>
+                    </div>
+                `;
+            } else if (level === 4) {
+                const d = data.details;
+                const colorClass = parentName === 'Proactive AI' ? 'text-violet-600' : 
+                                   parentName === 'Data Ecosystems' ? 'text-blue-600' : 'text-emerald-600';
+                const bgQuote = parentName === 'Proactive AI' ? 'bg-violet-50 border-violet-400 text-violet-900' : 
+                                parentName === 'Data Ecosystems' ? 'bg-blue-50 border-blue-400 text-blue-900' : 'bg-emerald-50 border-emerald-400 text-emerald-900';
+
+                html = `
+                    <div class="animate-fade-in pt-4">
+                        <h4 class="text-[11px] uppercase tracking-widest ${colorClass} font-bold mb-2 flex items-center gap-2"><i class="fa-solid fa-diagram-project"></i> ${d.category}</h4>
+                        <h3 class="text-3xl font-black text-slate-900 mb-6 leading-tight">${d.title}</h3>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <h5 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">The Challenge</h5>
+                                <p class="text-[15px] text-slate-700 leading-relaxed">${d.problem}</p>
+                            </div>
+                            <div>
+                                <h5 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">The Execution</h5>
+                                <p class="text-[15px] text-slate-700 leading-relaxed">${d.architecture}</p>
+                            </div>
+                            <div>
+                                <h5 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Real-World Outcome</h5>
+                                <p class="text-[15px] text-slate-800 leading-relaxed font-semibold">${d.impact}</p>
+                            </div>
+                            <div class="mt-8 pt-6 border-t border-slate-100">
+                                <h5 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+                                    <i class="fa-solid fa-bolt"></i> The ActAI Alignment
+                                </h5>
+                                <blockquote class="border-l-4 pl-4 py-3 rounded-r-xl text-[15px] ${bgQuote} font-medium leading-relaxed italic shadow-sm">
+                                    "${d.quote}"
+                                </blockquote>
+                            </div>
+                        </div>
+
+                        ${d.imageUrl ? `
+                        <div class="w-full h-48 rounded-xl overflow-hidden mt-8 shadow-sm border border-slate-100">
+                            <img src="${d.imageUrl}" alt="${d.title}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x250/e2e8f0/475569?text=Project+Image'" />
+                        </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+            contentDiv.innerHTML = `<style>.animate-fade-in { animation: fadeIn 0.4s ease-out forwards; } @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }</style>` + html;
+        }
+
+        // --- 3. LAYOUT, HIGHLIGHTING & INTERACTION ENGINE ---
+        let isPanelOpen = false;
+        const panel = document.getElementById('info-panel');
+        const wrapper = document.getElementById('chart-transform-wrapper');
+        const header = document.getElementById('main-header');
+
+        function updateChartOpacity(activeNames) {
+            function traverse(nodes, currentLevel) {
+                nodes.forEach(node => {
+                    if (!node.itemStyle) node.itemStyle = {};
+                    
+                    if (!activeNames || activeNames.length === 0) {
+                        if (currentLevel === 3) {
+                            node.itemStyle.opacity = 0.9;
+                        } else {
+                            node.itemStyle.opacity = 1;
+                        }
+                    } else {
+                        if (activeNames.includes(node.name)) {
+                            node.itemStyle.opacity = 1; 
+                        } else {
+                            node.itemStyle.opacity = 0.15; 
+                        }
+                    }
+                    
+                    if (node.children) {
+                        traverse(node.children, currentLevel + 1);
+                    }
+                });
+            }
+            
+            traverse(portfolioData, 1);
+            myChart.setOption({ series: { data: portfolioData } });
+        }
+
+        function updateChartTransform() {
+            if (isPanelOpen) {
+                header.style.opacity = '0';
+                if (window.innerWidth >= 768) {
+                    const scale = Math.min(0.75, (window.innerWidth - 400) / window.innerWidth);
+                    wrapper.style.transform = `translateX(200px) scale(${scale})`;
+                } else {
+                    wrapper.style.transform = `translateY(-32.5vh) scale(0.4)`;
+                }
+            } else {
+                header.style.opacity = '1';
+                wrapper.style.transform = `translate(0px, 0px) scale(1)`;
+            }
+        }
+
+        function openPanel(data, pathInfo) {
+            const level = pathInfo.length;
+            const parentName = level > 2 ? pathInfo[2].name : '';
+            renderPanelContent(data, level, parentName);
+            
+            const activeNames = pathInfo.map(n => n.name);
+            updateChartOpacity(activeNames);
+            
+            if (!isPanelOpen) {
+                isPanelOpen = true;
+                panel.classList.remove('md:-translate-x-full', 'translate-y-full');
+                updateChartTransform();
+            }
+        }
+
+        function closePanel() {
+            if (isPanelOpen) {
+                isPanelOpen = false;
+                panel.classList.add('md:-translate-x-full', 'translate-y-full');
+                updateChartTransform();
+                updateChartOpacity([]); 
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            myChart.resize(); 
+            updateChartTransform(); 
+        });
+
+        // --- 4. ECHARTS CONFIGURATION ---
+        const chartDom = document.getElementById('chart-container');
+        const myChart = echarts.init(chartDom);
+
+        const option = {
+            tooltip: {
+                trigger: 'item',
+                confine: true,
+                className: 'echarts-tooltip',
+                formatter: function (info) {
+                    if (info.treePathInfo.length === 1) return ''; 
+                    const title = info.data.details && info.data.details.title ? info.data.details.title : info.name;
+                    return `
+                    <div class="bg-slate-900/90 backdrop-blur text-white text-[11px] uppercase tracking-widest font-bold py-1.5 px-3 rounded-lg shadow-xl pointer-events-none">
+                        ${title}
+                    </div>
+                    `;
+                }
+            },
+            series: {
+                type: 'sunburst',
+                nodeClick: false,
+                data: portfolioData,
+                radius: ['0%', '85%'],
+                center: ['50%', '52%'],
+                sort: null,
+                itemStyle: {
+                    borderWidth: 3,
+                    borderColor: '#f8fafc', 
+                    borderRadius: 8
+                },
+                label: {
+                    formatter: '{b}',
+                    color: '#ffffff',
+                    textBorderColor: 'rgba(0,0,0,0.1)',
+                    textBorderWidth: 1,
+                    lineHeight: 14,
+                    rotate: 0 
+                },
+                levels: [
+                    {}, 
+                    {
+                        // Layer 0: Hub
+                        r0: '0%', r: '18%', 
+                        itemStyle: { shadowBlur: 20, shadowColor: 'rgba(0,0,0,0.1)' }
+                    },
+                    {
+                        // Layer 1: Core Keywords
+                        r0: '22%', r: '45%',
+                        label: {
+                            position: 'inner',
+                            align: 'center',
+                            fontSize: 13,
+                            fontWeight: '800',
+                            letterSpacing: 1,
+                            rotate: 'tangential' 
+                        }
+                    },
+                    {
+                        // Layer 2: Projects
+                        r0: '48%', r: '85%',
+                        label: {
+                            position: 'inner',
+                            align: 'center',
+                            fontSize: 11,
+                            fontWeight: '700',
+                            width: 65,
+                            overflow: 'break'
+                        },
+                        itemStyle: { opacity: 0.9, shadowBlur: 10, shadowColor: 'rgba(0,0,0,0.05)' }
+                    }
+                ],
+                emphasis: {
+                    focus: 'ancestor', 
+                    itemStyle: { opacity: 1, borderWidth: 4 }
+                },
+                animationDurationUpdate: 500,
+                animationEasingUpdate: 'cubicInOut'
+            }
+        };
+
+        myChart.setOption(option);
+
+        // --- 5. EVENT LISTENERS ---
+        myChart.on('click', function(params) {
+            if (params.data && params.data.details) {
+                openPanel(params.data, params.treePathInfo);
+            }
+        });
+
+        myChart.getZr().on('click', function(event) {
+            if (!event.target) {
+                closePanel();
+            }
+        });
+
+    </script>
+</body>
+</html>
